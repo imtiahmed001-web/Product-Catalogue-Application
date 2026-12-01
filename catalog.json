@@ -1,6 +1,6 @@
 {
-  "version": 611,
-  "lastUpdated": 1796128220558,
+  "version": 612,
+  "lastUpdated": 1796128308878,
   "totalProducts": 1021,
   "products": [
     {
@@ -15612,11 +15612,11 @@
     {
       "id": "prod_1787659425172_i73wji_644",
       "created_at": "2026-08-25T12:03:45.172Z",
-      "updated_at": "2026-08-25T12:03:45.172Z",
+      "updated_at": "2026-12-01T12:31:44.482Z",
       "brand": "Homecare",
-      "category": "",
+      "category": "Regular",
       "sku": "ZFD8C38F9452DA7269029Z-1",
-      "name": "Adjustable Baby Dining Chair Safety Belt",
+      "name": "Adjustable Baby Dining Chair Safety Belt Portable High Chair Harness for Babies & Toddlers Coffee Color",
       "barcode": "-",
       "supplier_code": "",
       "image1": "sku_images/ZFD8C38F9452DA7269029Z-1.png",
