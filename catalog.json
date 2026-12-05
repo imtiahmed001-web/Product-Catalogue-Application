@@ -1,6 +1,6 @@
 {
-  "version": 621,
-  "lastUpdated": 1796449973132,
+  "version": 622,
+  "lastUpdated": 1796451953511,
   "totalProducts": 1022,
   "products": [
     {
@@ -8124,20 +8124,20 @@
     {
       "id": "prod_1787659425171_4ymzdm_350",
       "created_at": "2026-08-25T12:03:45.171Z",
-      "updated_at": "2026-08-26T06:43:17.413Z",
+      "updated_at": "2026-12-05T06:25:49.231Z",
       "brand": "Homecare",
       "category": "Regular",
       "sku": "Z650FE57C847701652EAEZ-1",
       "name": "Shower Caddy 5 Pack, Adhesive Shower Organizer",
       "barcode": "4060460702780",
-      "supplier_code": "",
+      "supplier_code": "KJ972-335HC",
       "image1": "sku_images/Z650FE57C847701652EAEZ-1.png",
       "image2": "",
-      "alt_sku_1": "",
+      "alt_sku_1": "6815065303358",
       "alt_sku_2": "",
       "alt_sku_3": "",
       "saudi_sku": "",
-      "supplier_name": "Beone Mart Trading LLC"
+      "supplier_name": "DF IMPORT & EXPORT LTD"
     },
     {
       "id": "prod_1787659425171_51kvkt_250",
