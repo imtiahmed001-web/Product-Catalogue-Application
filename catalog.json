@@ -1,6 +1,6 @@
 {
-  "version": 622,
-  "lastUpdated": 1796451953511,
+  "version": 623,
+  "lastUpdated": 1796452107940,
   "totalProducts": 1022,
   "products": [
     {
@@ -11238,20 +11238,20 @@
     {
       "id": "prod_1787659425171_pp1ltf_336",
       "created_at": "2026-08-25T12:03:45.171Z",
-      "updated_at": "2026-08-27T09:28:15.323Z",
+      "updated_at": "2026-12-05T06:28:23.607Z",
       "brand": "Homecare",
       "category": "Clock",
       "sku": "Z900D9FEB8D7559BBDFADZ-1",
       "name": "Wall Clock, Silent Non-Ticking Wall Clocks Battery",
-      "barcode": "-",
-      "supplier_code": "8825",
+      "barcode": "6815065303369",
+      "supplier_code": "KJ972-336HC",
       "image1": "sku_images/Z900D9FEB8D7559BBDFADZ-1.png",
       "image2": "",
       "alt_sku_1": "N70218713V-1",
       "alt_sku_2": "",
       "alt_sku_3": "",
       "saudi_sku": "",
-      "supplier_name": "Yongkang Shengshi Electronic Technology Co., Ltd."
+      "supplier_name": "DF IMPORT & EXPORT LTD"
     },
     {
       "id": "prod_1787659425171_pp2793_292",
