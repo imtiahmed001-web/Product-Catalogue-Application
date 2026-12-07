@@ -1,8 +1,26 @@
 {
-  "version": 644,
-  "lastUpdated": 1796650552671,
-  "totalProducts": 1040,
+  "version": 645,
+  "lastUpdated": 1796650625127,
+  "totalProducts": 1041,
   "products": [
+    {
+      "id": "alb_1796650620777_13xu8x",
+      "brand": "Homecare",
+      "category": "Christmas",
+      "sku": "ZD49D8EDAA0274816E57AZ-1",
+      "name": "Green 3D Honeycomb Paper Christmas Tree Decoration Set",
+      "barcode": "",
+      "supplier_code": "",
+      "image1": "",
+      "image2": "",
+      "alt_sku_1": "",
+      "alt_sku_2": "",
+      "alt_sku_3": "",
+      "saudi_sku": "",
+      "supplier_name": "",
+      "created_at": "2026-12-07T13:37:00.777Z",
+      "updated_at": "2026-12-07T13:37:00.777Z"
+    },
     {
       "id": "alb_1796650548327_hbonwi",
       "brand": "Homecare",
