@@ -1,8 +1,26 @@
 {
-  "version": 631,
-  "lastUpdated": 1796649187349,
-  "totalProducts": 1027,
+  "version": 632,
+  "lastUpdated": 1796649286386,
+  "totalProducts": 1028,
   "products": [
+    {
+      "id": "alb_1796649282150_4l91go",
+      "brand": "Homecare",
+      "category": "Christmas",
+      "sku": "ZCF6C0A1DCACD4B0B30C0Z-1",
+      "name": "Christmas Dog Bandana – Red Treats Design, 62.99 × 27.94 cm, 1 Pc",
+      "barcode": "",
+      "supplier_code": "",
+      "image1": "",
+      "image2": "",
+      "alt_sku_1": "",
+      "alt_sku_2": "",
+      "alt_sku_3": "",
+      "saudi_sku": "",
+      "supplier_name": "",
+      "created_at": "2026-12-07T13:14:42.150Z",
+      "updated_at": "2026-12-07T13:14:42.150Z"
+    },
     {
       "id": "alb_1796649183049_5ax722",
       "brand": "Homecare",
