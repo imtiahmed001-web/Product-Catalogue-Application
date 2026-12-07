@@ -1,8 +1,26 @@
 {
-  "version": 649,
-  "lastUpdated": 1796651005940,
-  "totalProducts": 1045,
+  "version": 650,
+  "lastUpdated": 1796651083962,
+  "totalProducts": 1046,
   "products": [
+    {
+      "id": "alb_1796651079449_ugksmk",
+      "brand": "Homecare",
+      "category": "Christmas",
+      "sku": "ZAFF0C5C51551F5E0AADDZ-1",
+      "name": "Resin Sausage Dog Christmas Tree Ornament – Decorative Dachshund Figurine",
+      "barcode": "",
+      "supplier_code": "",
+      "image1": "",
+      "image2": "",
+      "alt_sku_1": "",
+      "alt_sku_2": "",
+      "alt_sku_3": "",
+      "saudi_sku": "",
+      "supplier_name": "",
+      "created_at": "2026-12-07T13:44:39.449Z",
+      "updated_at": "2026-12-07T13:44:39.449Z"
+    },
     {
       "id": "alb_1796651001563_9wxgsj",
       "brand": "Homecare",
