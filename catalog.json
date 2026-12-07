@@ -1,8 +1,26 @@
 {
-  "version": 641,
-  "lastUpdated": 1796650312295,
-  "totalProducts": 1037,
+  "version": 642,
+  "lastUpdated": 1796650398168,
+  "totalProducts": 1038,
   "products": [
+    {
+      "id": "alb_1796650393744_30khvu",
+      "brand": "Homecare",
+      "category": "Christmas",
+      "sku": "Z66622002496E95D18EBDZ-1",
+      "name": "5 Pcs 3D Printed Reindeer Napkin Holders – Christmas Table Decor",
+      "barcode": "",
+      "supplier_code": "",
+      "image1": "",
+      "image2": "",
+      "alt_sku_1": "",
+      "alt_sku_2": "",
+      "alt_sku_3": "",
+      "saudi_sku": "",
+      "supplier_name": "",
+      "created_at": "2026-12-07T13:33:13.744Z",
+      "updated_at": "2026-12-07T13:33:13.744Z"
+    },
     {
       "id": "alb_1796650307915_mb8xad",
       "brand": "Homecare",
