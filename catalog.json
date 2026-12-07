@@ -1,8 +1,26 @@
 {
-  "version": 655,
-  "lastUpdated": 1796651872049,
-  "totalProducts": 1050,
+  "version": 656,
+  "lastUpdated": 1796652003221,
+  "totalProducts": 1051,
   "products": [
+    {
+      "id": "alb_1796651998942_2s4j0q",
+      "brand": "Genric",
+      "category": "Christmas",
+      "sku": "Z3A0EAE57E70E516A452EZ-1",
+      "name": "6 Pcs Christmas Character Decorative Spoons Set – Stainless Steel Holiday Gift Set",
+      "barcode": "",
+      "supplier_code": "",
+      "image1": "",
+      "image2": "",
+      "alt_sku_1": "",
+      "alt_sku_2": "",
+      "alt_sku_3": "",
+      "saudi_sku": "",
+      "supplier_name": "",
+      "created_at": "2026-12-07T13:59:58.942Z",
+      "updated_at": "2026-12-07T13:59:58.942Z"
+    },
     {
       "id": "alb_1796651867742_rzl7ii",
       "brand": "Genric",
