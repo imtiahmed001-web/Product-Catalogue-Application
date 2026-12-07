@@ -1,8 +1,26 @@
 {
-  "version": 648,
-  "lastUpdated": 1796650914426,
-  "totalProducts": 1044,
+  "version": 649,
+  "lastUpdated": 1796651005940,
+  "totalProducts": 1045,
   "products": [
+    {
+      "id": "alb_1796651001563_9wxgsj",
+      "brand": "Homecare",
+      "category": "Christmas",
+      "sku": "Z27387AF56129232F245CZ-1",
+      "name": "4 Pcs Red 3D Paper Christmas Trees – Reusable Tabletop Decorations",
+      "barcode": "",
+      "supplier_code": "",
+      "image1": "",
+      "image2": "",
+      "alt_sku_1": "",
+      "alt_sku_2": "",
+      "alt_sku_3": "",
+      "saudi_sku": "",
+      "supplier_name": "",
+      "created_at": "2026-12-07T13:43:21.563Z",
+      "updated_at": "2026-12-07T13:43:21.563Z"
+    },
     {
       "id": "alb_1796650910136_gv1hq3",
       "brand": "Homecare",
