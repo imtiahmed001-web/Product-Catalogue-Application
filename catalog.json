@@ -1,8 +1,26 @@
 {
-  "version": 633,
-  "lastUpdated": 1796649430293,
-  "totalProducts": 1029,
+  "version": 634,
+  "lastUpdated": 1796649571213,
+  "totalProducts": 1030,
   "products": [
+    {
+      "id": "alb_1796649566605_92y9f1",
+      "brand": "Homecare",
+      "category": "Christmas",
+      "sku": "Z43A4191DDBD06150F806Z-1",
+      "name": "20 LED Warm White Christmas Dog String Lights – Decorative Hanging Fairy Lights",
+      "barcode": "",
+      "supplier_code": "",
+      "image1": "",
+      "image2": "",
+      "alt_sku_1": "",
+      "alt_sku_2": "",
+      "alt_sku_3": "",
+      "saudi_sku": "",
+      "supplier_name": "",
+      "created_at": "2026-12-07T13:19:26.605Z",
+      "updated_at": "2026-12-07T13:19:26.605Z"
+    },
     {
       "id": "alb_1796649425548_2mm57f",
       "brand": "Homecare",
