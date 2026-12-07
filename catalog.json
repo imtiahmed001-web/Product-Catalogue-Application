@@ -1,8 +1,26 @@
 {
-  "version": 647,
-  "lastUpdated": 1796650831344,
-  "totalProducts": 1043,
+  "version": 648,
+  "lastUpdated": 1796650914426,
+  "totalProducts": 1044,
   "products": [
+    {
+      "id": "alb_1796650910136_gv1hq3",
+      "brand": "Homecare",
+      "category": "Christmas",
+      "sku": "Z0FC6353FAF5BBC008EFEZ-1",
+      "name": "6 Pcs Burgundy Velvet Christmas Balls – 8 cm Flocked Hanging Tree Ornaments",
+      "barcode": "",
+      "supplier_code": "",
+      "image1": "",
+      "image2": "",
+      "alt_sku_1": "",
+      "alt_sku_2": "",
+      "alt_sku_3": "",
+      "saudi_sku": "",
+      "supplier_name": "",
+      "created_at": "2026-12-07T13:41:50.136Z",
+      "updated_at": "2026-12-07T13:41:50.136Z"
+    },
     {
       "id": "alb_1796650826885_2gmzl9",
       "brand": "Homecare",
