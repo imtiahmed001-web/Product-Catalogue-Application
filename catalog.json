@@ -1,8 +1,26 @@
 {
-  "version": 637,
-  "lastUpdated": 1796649944113,
-  "totalProducts": 1033,
+  "version": 638,
+  "lastUpdated": 1796650057571,
+  "totalProducts": 1034,
   "products": [
+    {
+      "id": "alb_1796650053226_0833ev",
+      "brand": "Homecare",
+      "category": "Christmas",
+      "sku": "ZBD7A08DEB46E87EB7F98Z-1",
+      "name": "Christmas Maple Leaf & Tree Table Runner – Sheer Jacquard Lace Fabric Decor",
+      "barcode": "",
+      "supplier_code": "",
+      "image1": "",
+      "image2": "",
+      "alt_sku_1": "",
+      "alt_sku_2": "",
+      "alt_sku_3": "",
+      "saudi_sku": "",
+      "supplier_name": "",
+      "created_at": "2026-12-07T13:27:33.226Z",
+      "updated_at": "2026-12-07T13:27:33.226Z"
+    },
     {
       "id": "alb_1796649939827_vsh5ea",
       "brand": "Homecare",
