@@ -1,6 +1,6 @@
 {
-  "version": 658,
-  "lastUpdated": 1796652160972,
+  "version": 659,
+  "lastUpdated": 1796654384114,
   "totalProducts": 1053,
   "products": [
     {
@@ -6630,20 +6630,20 @@
     {
       "id": "prod_1787659425170_k3wioq_62",
       "created_at": "2026-08-25T12:03:45.170Z",
-      "updated_at": "2026-09-12T12:23:12.460Z",
+      "updated_at": "2026-12-07T14:39:39.831Z",
       "brand": "Redblossom",
       "category": "Regular",
       "sku": "ZBB31B2CD9912C95C9823Z-1",
       "name": "100-Piece Disposable Shower Cap Set",
       "barcode": "4060460705330",
-      "supplier_code": "",
+      "supplier_code": "KJ972-302RB",
       "image1": "sku_images/ZBB31B2CD9912C95C9823Z-1.png",
       "image2": "",
       "alt_sku_1": "",
       "alt_sku_2": "",
       "alt_sku_3": "",
       "saudi_sku": "",
-      "supplier_name": "Beone Mart Trading LLC"
+      "supplier_name": "DF IMPORT & EXPORT LTD"
     },
     {
       "id": "prod_1787659425170_k7lvgi_136",
