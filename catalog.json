@@ -1,6 +1,6 @@
 {
-  "version": 659,
-  "lastUpdated": 1796654384114,
+  "version": 660,
+  "lastUpdated": 1796655702980,
   "totalProducts": 1053,
   "products": [
     {
@@ -5172,13 +5172,13 @@
     {
       "id": "prod_1787659425170_0u5klm_58",
       "created_at": "2026-08-25T12:03:45.170Z",
-      "updated_at": "2026-11-14T08:51:43.979Z",
+      "updated_at": "2026-12-07T15:01:37.032Z",
       "brand": "Redblossom",
       "category": "Regular",
       "sku": "Z1039DBE399DA01D2D69DZ-1",
       "name": "Hair Scalp Shampoo Brush Multicolour",
       "barcode": "4060460694917",
-      "supplier_code": "KJ972-144",
+      "supplier_code": "KJ972-144RB",
       "image1": "sku_images/Z1039DBE399DA01D2D69DZ-1.png",
       "image2": "",
       "alt_sku_1": "N20615212A-1",
