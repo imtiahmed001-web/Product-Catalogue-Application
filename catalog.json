@@ -1,8 +1,26 @@
 {
-  "version": 640,
-  "lastUpdated": 1796650222831,
-  "totalProducts": 1036,
+  "version": 641,
+  "lastUpdated": 1796650312295,
+  "totalProducts": 1037,
   "products": [
+    {
+      "id": "alb_1796650307915_mb8xad",
+      "brand": "Homecare",
+      "category": "Christmas",
+      "sku": "ZA991D2012289156180D4Z-1",
+      "name": "Red Flocked Ball Hanging Ornaments – Bohemian Style Decorative Ball Wreath",
+      "barcode": "",
+      "supplier_code": "",
+      "image1": "",
+      "image2": "",
+      "alt_sku_1": "",
+      "alt_sku_2": "",
+      "alt_sku_3": "",
+      "saudi_sku": "",
+      "supplier_name": "",
+      "created_at": "2026-12-07T13:31:47.915Z",
+      "updated_at": "2026-12-07T13:31:47.915Z"
+    },
     {
       "id": "alb_1796650218430_fujay4",
       "brand": "Homecare",
