@@ -1,8 +1,26 @@
 {
-  "version": 656,
-  "lastUpdated": 1796652003221,
-  "totalProducts": 1051,
+  "version": 657,
+  "lastUpdated": 1796652090039,
+  "totalProducts": 1052,
   "products": [
+    {
+      "id": "alb_1796652085770_qvt4q1",
+      "brand": "Genric",
+      "category": "Christmas",
+      "sku": "Z9276CD3762A67F942D54Z-1",
+      "name": "Gingerbread Christmas Village Serving Tray – Brown & White House-Shaped Decorative Plate, 1 Pc",
+      "barcode": "",
+      "supplier_code": "",
+      "image1": "",
+      "image2": "",
+      "alt_sku_1": "",
+      "alt_sku_2": "",
+      "alt_sku_3": "",
+      "saudi_sku": "",
+      "supplier_name": "",
+      "created_at": "2026-12-07T14:01:25.770Z",
+      "updated_at": "2026-12-07T14:01:25.770Z"
+    },
     {
       "id": "alb_1796651998942_2s4j0q",
       "brand": "Genric",
