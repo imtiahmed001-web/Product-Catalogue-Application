@@ -1,8 +1,26 @@
 {
-  "version": 628,
-  "lastUpdated": 1796648727073,
-  "totalProducts": 1024,
+  "version": 629,
+  "lastUpdated": 1796648848249,
+  "totalProducts": 1025,
   "products": [
+    {
+      "id": "alb_1796648843893_bz354b",
+      "brand": "Homecare",
+      "category": "Christmas",
+      "sku": "Z3B6DB95DFDCFADA6D4B2Z-1",
+      "name": "2 Pcs 3D Printed Christmas Tree Decorations – Modern Small Plastic Ornaments for Home, Desktop, Mantel & Shelf Decor",
+      "barcode": "",
+      "supplier_code": "",
+      "image1": "",
+      "image2": "",
+      "alt_sku_1": "",
+      "alt_sku_2": "",
+      "alt_sku_3": "",
+      "saudi_sku": "",
+      "supplier_name": "",
+      "created_at": "2026-12-07T13:07:23.893Z",
+      "updated_at": "2026-12-07T13:07:23.893Z"
+    },
     {
       "id": "alb_1796648722463_x393fr",
       "brand": "Homecare",
