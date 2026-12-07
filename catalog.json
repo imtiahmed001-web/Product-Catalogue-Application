@@ -1,8 +1,26 @@
 {
-  "version": 632,
-  "lastUpdated": 1796649286386,
-  "totalProducts": 1028,
+  "version": 633,
+  "lastUpdated": 1796649430293,
+  "totalProducts": 1029,
   "products": [
+    {
+      "id": "alb_1796649425548_2mm57f",
+      "brand": "Homecare",
+      "category": "Christmas",
+      "sku": "Z6E286A1FC555E7B65A4EZ-1",
+      "name": "Christmas Dog Embroidered Pillow Cover – Linen Blend Decorative Cushion Case, 1 Pc",
+      "barcode": "",
+      "supplier_code": "",
+      "image1": "",
+      "image2": "",
+      "alt_sku_1": "",
+      "alt_sku_2": "",
+      "alt_sku_3": "",
+      "saudi_sku": "",
+      "supplier_name": "",
+      "created_at": "2026-12-07T13:17:05.549Z",
+      "updated_at": "2026-12-07T13:17:05.549Z"
+    },
     {
       "id": "alb_1796649282150_4l91go",
       "brand": "Homecare",
