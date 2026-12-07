@@ -1,8 +1,26 @@
 {
-  "version": 650,
-  "lastUpdated": 1796651083962,
-  "totalProducts": 1046,
+  "version": 651,
+  "lastUpdated": 1796651216184,
+  "totalProducts": 1047,
   "products": [
+    {
+      "id": "alb_1796651211291_433izh",
+      "brand": "Homecare",
+      "category": "Christmas",
+      "sku": "ZA06275DF9346EE7F998FZ-1",
+      "name": "Sausage Dog Christmas Stocking Ornament – Brown Puppy Hanging Tree Decoration, 1 Pc",
+      "barcode": "",
+      "supplier_code": "",
+      "image1": "",
+      "image2": "",
+      "alt_sku_1": "",
+      "alt_sku_2": "",
+      "alt_sku_3": "",
+      "saudi_sku": "",
+      "supplier_name": "",
+      "created_at": "2026-12-07T13:46:51.291Z",
+      "updated_at": "2026-12-07T13:46:51.291Z"
+    },
     {
       "id": "alb_1796651079449_ugksmk",
       "brand": "Homecare",
