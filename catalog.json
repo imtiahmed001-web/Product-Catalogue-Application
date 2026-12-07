@@ -1,8 +1,26 @@
 {
-  "version": 643,
-  "lastUpdated": 1796650477250,
-  "totalProducts": 1039,
+  "version": 644,
+  "lastUpdated": 1796650552671,
+  "totalProducts": 1040,
   "products": [
+    {
+      "id": "alb_1796650548327_hbonwi",
+      "brand": "Homecare",
+      "category": "Christmas",
+      "sku": "Z6070CB4A701B8E8EBB86Z-1",
+      "name": "Seated Elderly Man Resin Figurine – Red & White Christmas Tabletop Decoration, 1 Pc",
+      "barcode": "",
+      "supplier_code": "",
+      "image1": "",
+      "image2": "",
+      "alt_sku_1": "",
+      "alt_sku_2": "",
+      "alt_sku_3": "",
+      "saudi_sku": "",
+      "supplier_name": "",
+      "created_at": "2026-12-07T13:35:48.327Z",
+      "updated_at": "2026-12-07T13:35:48.327Z"
+    },
     {
       "id": "alb_1796650472502_p22548",
       "brand": "Homecare",
