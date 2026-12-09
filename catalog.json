@@ -1,6 +1,6 @@
 {
-  "version": 666,
-  "lastUpdated": 1796819249469,
+  "version": 667,
+  "lastUpdated": 1796824624090,
   "totalProducts": 1053,
   "products": [
     {
@@ -10788,20 +10788,20 @@
     {
       "id": "prod_1787659425171_ijxcha_256",
       "created_at": "2026-08-25T12:03:45.171Z",
-      "updated_at": "2026-08-25T12:03:45.171Z",
+      "updated_at": "2026-12-09T13:56:59.221Z",
       "brand": "Homecare",
       "category": "6-Way",
       "sku": "Z91C4FD1D069D1871EE75Z-1",
       "name": "Home Care 6-Way Extension Socket, 3USB+1TYPE-C, UK Plug",
       "barcode": "-",
-      "supplier_code": "",
+      "supplier_code": "HC38",
       "image1": "sku_images/Z91C4FD1D069D1871EE75Z-1_img1.png",
       "image2": "sku_images/Z91C4FD1D069D1871EE75Z-1_img2.png",
       "alt_sku_1": "",
       "alt_sku_2": "",
       "alt_sku_3": "",
       "saudi_sku": "",
-      "supplier_name": ""
+      "supplier_name": "Linyi Tongxi Electrical Technology Co., Ltd."
     },
     {
       "id": "prod_1787659425171_ikqvt8_361",
