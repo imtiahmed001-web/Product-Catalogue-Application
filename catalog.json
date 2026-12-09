@@ -1,6 +1,6 @@
 {
-  "version": 664,
-  "lastUpdated": 1796811574190,
+  "version": 665,
+  "lastUpdated": 1796819095506,
   "totalProducts": 1053,
   "products": [
     {
@@ -9654,7 +9654,7 @@
     {
       "id": "prod_1787659425171_aehgbo_230",
       "created_at": "2026-08-25T12:03:45.171Z",
-      "updated_at": "2026-10-28T13:08:18.604Z",
+      "updated_at": "2026-12-09T12:24:50.974Z",
       "brand": "Homecare",
       "category": "Regular",
       "sku": "ZB299AD801A1CE88C23ECZ-1",
@@ -9666,7 +9666,7 @@
       "alt_sku_1": "N70148874V-1",
       "alt_sku_2": "",
       "alt_sku_3": "",
-      "saudi_sku": "",
+      "saudi_sku": "ZC6AF39422BD96146FB00Z-1",
       "supplier_name": "DF IMPORT & EXPORT LTD"
     },
     {
