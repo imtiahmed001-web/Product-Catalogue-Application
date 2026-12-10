@@ -1,6 +1,6 @@
 {
-  "version": 684,
-  "lastUpdated": 1796883646147,
+  "version": 685,
+  "lastUpdated": 1796883688447,
   "totalProducts": 1055,
   "products": [
     {
@@ -5802,7 +5802,7 @@
     {
       "id": "prod_1787659425170_argorx_52",
       "created_at": "2026-08-25T12:03:45.170Z",
-      "updated_at": "2026-11-14T08:57:07.533Z",
+      "updated_at": "2026-12-10T06:21:23.709Z",
       "brand": "Redblossom",
       "category": "Comb",
       "sku": "Z1669A87C37CD84AC658FZ-1",
@@ -5814,7 +5814,7 @@
       "alt_sku_1": "N13771257A-1",
       "alt_sku_2": "",
       "alt_sku_3": "",
-      "saudi_sku": "",
+      "saudi_sku": "ZAEC7021F593538D228EBZ-1",
       "supplier_name": "DF IMPORT & EXPORT LTD"
     },
     {
