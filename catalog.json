@@ -1,6 +1,6 @@
 {
-  "version": 685,
-  "lastUpdated": 1796883688447,
+  "version": 686,
+  "lastUpdated": 1796883862976,
   "totalProducts": 1055,
   "products": [
     {
@@ -5910,7 +5910,7 @@
     {
       "id": "prod_1787659425170_ccqemr_3",
       "created_at": "2026-08-25T12:03:45.170Z",
-      "updated_at": "2026-11-14T09:03:49.882Z",
+      "updated_at": "2026-12-10T06:24:18.387Z",
       "brand": "Redblossom",
       "category": "Clip",
       "sku": "ZC1145D3EC1BE03100D05Z-1",
@@ -5922,7 +5922,7 @@
       "alt_sku_1": "N24582288A-1",
       "alt_sku_2": "",
       "alt_sku_3": "",
-      "saudi_sku": "",
+      "saudi_sku": "Z300726B9D3E3DC8AECA7Z-1",
       "supplier_name": "DF IMPORT & EXPORT LTD"
     },
     {
