@@ -1,6 +1,6 @@
 {
-  "version": 674,
-  "lastUpdated": 1796883022999,
+  "version": 675,
+  "lastUpdated": 1796883081982,
   "totalProducts": 1055,
   "products": [
     {
@@ -5298,7 +5298,7 @@
     {
       "id": "prod_1787659425170_1xxtf2_10",
       "created_at": "2026-08-25T12:03:45.170Z",
-      "updated_at": "2026-11-07T06:18:41.509Z",
+      "updated_at": "2026-12-10T06:11:17.644Z",
       "brand": "Redblossom",
       "category": "Regular",
       "sku": "Z0D74FAD017D2EC3BFF55Z-1",
@@ -5310,7 +5310,7 @@
       "alt_sku_1": "",
       "alt_sku_2": "KJ972-65 RB",
       "alt_sku_3": "5893983748",
-      "saudi_sku": "",
+      "saudi_sku": "Z9D2D6BAF1B78B3C44A98Z-1",
       "supplier_name": "DF IMPORT & EXPORT LTD"
     },
     {
