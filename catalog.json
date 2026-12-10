@@ -1,6 +1,6 @@
 {
-  "version": 689,
-  "lastUpdated": 1796884061001,
+  "version": 690,
+  "lastUpdated": 1796884244088,
   "totalProducts": 1055,
   "products": [
     {
@@ -7962,7 +7962,7 @@
     {
       "id": "prod_1787659425170_ykvss7_39",
       "created_at": "2026-08-25T12:03:45.170Z",
-      "updated_at": "2026-11-14T08:53:30.093Z",
+      "updated_at": "2026-12-10T06:30:39.580Z",
       "brand": "Redblossom",
       "category": "Regular",
       "sku": "ZBF647E234761BD919963Z-1",
@@ -7974,7 +7974,7 @@
       "alt_sku_1": "N16505501A-1",
       "alt_sku_2": "",
       "alt_sku_3": "",
-      "saudi_sku": "",
+      "saudi_sku": "Z1002FEF16CF68DF8BAF2Z-1",
       "supplier_name": ""
     },
     {
