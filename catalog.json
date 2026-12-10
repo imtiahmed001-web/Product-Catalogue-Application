@@ -1,6 +1,6 @@
 {
-  "version": 686,
-  "lastUpdated": 1796883862976,
+  "version": 687,
+  "lastUpdated": 1796883943089,
   "totalProducts": 1055,
   "products": [
     {
@@ -5226,7 +5226,7 @@
     {
       "id": "prod_1787659425170_1iiybw_35",
       "created_at": "2026-08-25T12:03:45.170Z",
-      "updated_at": "2026-09-12T14:18:34.801Z",
+      "updated_at": "2026-12-10T06:25:38.321Z",
       "brand": "Redblossom",
       "category": "Regular",
       "sku": "Z43BCDC145FDE3E0400ECZ-1",
@@ -5238,7 +5238,7 @@
       "alt_sku_1": "",
       "alt_sku_2": "",
       "alt_sku_3": "",
-      "saudi_sku": "",
+      "saudi_sku": "ZB21DBA83EB5D5FB03B79Z-1",
       "supplier_name": "DF IMPORT & EXPORT LTD"
     },
     {
