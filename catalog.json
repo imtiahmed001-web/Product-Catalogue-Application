@@ -1,6 +1,6 @@
 {
-  "version": 692,
-  "lastUpdated": 1796884370950,
+  "version": 693,
+  "lastUpdated": 1796884432790,
   "totalProducts": 1055,
   "products": [
     {
@@ -5370,7 +5370,7 @@
     {
       "id": "prod_1787659425170_37tvud_29",
       "created_at": "2026-08-25T12:03:45.170Z",
-      "updated_at": "2026-10-09T10:11:48.379Z",
+      "updated_at": "2026-12-10T06:33:47.861Z",
       "brand": "Redblossom",
       "category": "Regular",
       "sku": "ZCED15EB002FB9BC3F234Z-1",
@@ -5382,7 +5382,7 @@
       "alt_sku_1": "",
       "alt_sku_2": "",
       "alt_sku_3": "",
-      "saudi_sku": "",
+      "saudi_sku": "Z6EF6884243D3800DC29DZ-1",
       "supplier_name": "Shenzhen Weichenyang CHINA"
     },
     {
