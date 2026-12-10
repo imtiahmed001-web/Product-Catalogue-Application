@@ -1,6 +1,6 @@
 {
-  "version": 694,
-  "lastUpdated": 1796884547998,
+  "version": 695,
+  "lastUpdated": 1796884621013,
   "totalProducts": 1055,
   "products": [
     {
@@ -7152,9 +7152,9 @@
     {
       "id": "prod_1787659425170_pt09ov_13",
       "created_at": "2026-08-25T12:03:45.170Z",
-      "updated_at": "2026-08-25T12:03:45.170Z",
+      "updated_at": "2026-12-10T06:36:55.878Z",
       "brand": "Redblossom",
-      "category": "",
+      "category": "Regular",
       "sku": "Z0D26949D87A88F2CB5D7Z-1",
       "name": "Needles To Remove Dark Spots And Tighten Skin",
       "barcode": "4060460689111",
@@ -7164,7 +7164,7 @@
       "alt_sku_1": "",
       "alt_sku_2": "",
       "alt_sku_3": "",
-      "saudi_sku": "",
+      "saudi_sku": "ZF8A31DCE247EBB18B5C9Z-1",
       "supplier_name": ""
     },
     {
