@@ -1,6 +1,6 @@
 {
-  "version": 701,
-  "lastUpdated": 1796903363008,
+  "version": 702,
+  "lastUpdated": 1796907699158,
   "totalProducts": 1056,
   "products": [
     {
@@ -5982,13 +5982,13 @@
     {
       "id": "prod_1787659425170_cqv0lb_18",
       "created_at": "2026-08-25T12:03:45.170Z",
-      "updated_at": "2026-09-12T13:29:59.876Z",
+      "updated_at": "2026-12-10T13:01:34.590Z",
       "brand": "Redblossom",
       "category": "Mirror",
       "sku": "Z0AF8B6481CB7D455ACE9Z-1",
       "name": "Large Hand Mirror Salon Barber Hairdressing Handheld Mirror",
       "barcode": "4897484946",
-      "supplier_code": "KJ972-43RB",
+      "supplier_code": "KJ972-43 RB",
       "image1": "sku_images/Z0AF8B6481CB7D455ACE9Z-1.png",
       "image2": "",
       "alt_sku_1": "",
