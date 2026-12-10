@@ -1,6 +1,6 @@
 {
-  "version": 669,
-  "lastUpdated": 1796828791379,
+  "version": 670,
+  "lastUpdated": 1796882667275,
   "totalProducts": 1055,
   "products": [
     {
@@ -6810,7 +6810,7 @@
     {
       "id": "prod_1787659425170_mccspe_21",
       "created_at": "2026-08-25T12:03:45.170Z",
-      "updated_at": "2026-11-14T08:47:42.116Z",
+      "updated_at": "2026-12-10T06:04:22.086Z",
       "brand": "Redblossom",
       "category": "Nail Clipper",
       "sku": "Z9CC4EC04C346BA11DB48Z-1",
@@ -6822,7 +6822,7 @@
       "alt_sku_1": "N23595264A-1",
       "alt_sku_2": "",
       "alt_sku_3": "",
-      "saudi_sku": "",
+      "saudi_sku": "Z36B3B619204668629F1FZ-1",
       "supplier_name": "DF IMPORT & EXPORT LTD"
     },
     {
