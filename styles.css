@@ -2042,3 +2042,339 @@ body, .app-header, .stat-card, .toolbar-card, .product-card, .modal-card,
 [data-theme="light"] .theme-card-desc {
   color: #374151 !important;
 }
+
+
+/* ==========================================================================
+   COMPLETENESS FILTERS BAR, BARCODE CELLS, & ACTIVE FILTER CHIPS
+   ========================================================================== */
+.completeness-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--border);
+}
+
+.completeness-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.completeness-pill {
+  padding: 0.36rem 0.7rem;
+  border-radius: 8px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  background-color: var(--surface-input);
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  outline: none;
+  transition: all 0.18s ease;
+}
+
+.completeness-pill:hover {
+  border-color: var(--border-light);
+  color: var(--text-primary);
+}
+
+.completeness-pill option {
+  background-color: var(--surface-card);
+  color: var(--text-primary);
+}
+
+.completeness-pill.is-active[data-color="blue"] {
+  border-color: #3b82f6;
+  background: rgba(59, 130, 246, 0.14);
+  color: #60a5fa;
+}
+
+.completeness-pill.is-active[data-color="purple"] {
+  border-color: #a855f7;
+  background: rgba(168, 85, 247, 0.14);
+  color: #c084fc;
+}
+
+.completeness-pill.is-active[data-color="teal"] {
+  border-color: #14b8a6;
+  background: rgba(20, 184, 166, 0.14);
+  color: #2dd4bf;
+}
+
+.completeness-pill.is-active[data-color="amber"] {
+  border-color: #f59e0b;
+  background: rgba(245, 158, 11, 0.14);
+  color: #fbbf24;
+}
+
+.completeness-pill.is-active[data-color="indigo"] {
+  border-color: #6366f1;
+  background: rgba(99, 102, 241, 0.14);
+  color: #818cf8;
+}
+
+.completeness-pill.is-active[data-color="emerald"] {
+  border-color: #10b981;
+  background: rgba(16, 185, 129, 0.14);
+  color: #34d399;
+}
+
+.completeness-pill.is-active[data-state="without"] {
+  border-style: dashed;
+}
+
+.completeness-reset-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.34rem 0.65rem;
+  border-radius: 8px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: transparent;
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.completeness-reset-btn:hover {
+  background: var(--surface-hover);
+  color: var(--text-primary);
+  border-color: var(--border-light);
+}
+
+.toolbar-meta-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+  margin-left: auto;
+}
+
+.match-count-label strong {
+  color: var(--text-primary);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.per-page-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.per-page-select {
+  padding: 0.25rem 0.45rem;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface-input);
+  color: var(--text-primary);
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  outline: none;
+}
+
+.per-page-select option {
+  background-color: var(--surface-card);
+  color: var(--text-primary);
+}
+
+.active-filters-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  padding-top: 0.35rem;
+}
+
+.filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.22rem 0.55rem;
+  border-radius: 9999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  background: var(--primary-light);
+  color: var(--primary);
+  border: 1px solid var(--border-light);
+}
+
+.filter-chip button {
+  background: none;
+  border: none;
+  color: inherit;
+  font-size: 0.9rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 2px;
+}
+
+/* Barcode Table & Card Cells (Single Value Display) */
+.barcode-preview-box {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.barcode-svg-mini {
+  background: #ffffff;
+  border-radius: 6px;
+  padding: 3px 6px;
+  border: 1px solid var(--border);
+  max-width: 165px;
+  height: auto;
+  display: block;
+}
+
+.barcode-value-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.barcode-value-text {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.card-barcode-wrap {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 6px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.card-barcode-header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: #475569;
+}
+
+.card-barcode-wrap svg {
+  max-width: 100%;
+  height: auto;
+}
+
+.detail-barcode-card {
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0.9rem 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.detail-barcode-svg-wrap {
+  background: #ffffff;
+  border-radius: 8px;
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+}
+
+/* Light Theme Overrides for Completeness Pills & Barcodes */
+[data-theme="light"] .completeness-pill {
+  background-color: #ffffff !important;
+  color: #1e293b !important;
+  border-color: #cbd5e1 !important;
+}
+
+[data-theme="light"] .completeness-pill option {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+}
+
+[data-theme="light"] .completeness-pill.is-active[data-color="blue"] {
+  background: #eff6ff !important;
+  color: #1d4ed8 !important;
+  border-color: #3b82f6 !important;
+}
+
+[data-theme="light"] .completeness-pill.is-active[data-color="purple"] {
+  background: #faf5ff !important;
+  color: #7e22ce !important;
+  border-color: #a855f7 !important;
+}
+
+[data-theme="light"] .completeness-pill.is-active[data-color="teal"] {
+  background: #f0fdfa !important;
+  color: #0f766e !important;
+  border-color: #14b8a6 !important;
+}
+
+[data-theme="light"] .completeness-pill.is-active[data-color="amber"] {
+  background: #fffbeb !important;
+  color: #b45309 !important;
+  border-color: #f59e0b !important;
+}
+
+[data-theme="light"] .completeness-pill.is-active[data-color="indigo"] {
+  background: #eef2ff !important;
+  color: #4338ca !important;
+  border-color: #6366f1 !important;
+}
+
+[data-theme="light"] .completeness-pill.is-active[data-color="emerald"] {
+  background: #ecfdf5 !important;
+  color: #047857 !important;
+  border-color: #10b981 !important;
+}
+
+[data-theme="light"] .completeness-reset-btn {
+  background: #ffffff !important;
+  color: #1e293b !important;
+  border-color: #cbd5e1 !important;
+}
+
+[data-theme="light"] .per-page-select {
+  background: #ffffff !important;
+  color: #000000 !important;
+  border-color: #cbd5e1 !important;
+}
+
+[data-theme="light"] .per-page-select option {
+  background: #ffffff !important;
+  color: #000000 !important;
+}
+
+[data-theme="light"] .barcode-value-text {
+  color: #0f172a !important;
+}
+
+[data-theme="light"] .detail-barcode-card {
+  background: #f8fafc !important;
+  border-color: #e2e8f0 !important;
+}
+
+@media (max-width: 768px) {
+  .completeness-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .toolbar-meta-controls {
+    margin-left: 0;
+    justify-content: space-between;
+  }
+}

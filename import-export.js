@@ -7,7 +7,8 @@ const FIELD_DEFINITIONS = [
   { key: 'category', label: 'Category', aliases: ['category', 'cat', 'category name', 'category_name', 'department'], required: true },
   { key: 'sku', label: 'SKU', aliases: ['sku', 'primary sku', 'sku code', 'item sku', 'product sku', 'item code'], required: true },
   { key: 'name', label: 'Item Name', aliases: ['item name', 'name', 'product name', 'item_name', 'product_name', 'title'], required: true },
-  { key: 'barcode', label: 'Barcode', aliases: ['barcode', 'upc', 'ean', 'bar code', 'bar_code', 'ean13', 'code128'], required: false },
+  { key: 'supplier_barcode', label: 'Supplier Barcode', aliases: ['supplier barcode', 'supplier_barcode', 'sup barcode', 'vendor barcode', 'barcode', 'upc', 'ean', 'bar code', 'bar_code', 'ean13', 'code128'], required: false },
+  { key: 'customer_barcode', label: 'Customer Barcode', aliases: ['customer barcode', 'customer_barcode', 'cust barcode', 'cust_barcode', 'client barcode', 'retail barcode', 'buyer barcode'], required: false },
   { key: 'supplier_code', label: 'Supplier Code', aliases: ['supplier code', 'supplier_code', 'supp code', 'supp_code', 'vendor code', 'vendor_sku'], required: false },
   { key: 'image1', label: 'Image 1', aliases: ['image 1', 'image1', 'image_1', 'img 1', 'photo 1', 'picture 1', 'image url 1'], required: false },
   { key: 'image2', label: 'Image 2', aliases: ['image 2', 'image2', 'image_2', 'img 2', 'photo 2', 'picture 2', 'image url 2'], required: false },
@@ -19,6 +20,18 @@ const FIELD_DEFINITIONS = [
 ];
 
 const ImportExportManager = {
+  /**
+   * Read a product field safely, supporting legacy `barcode` -> `supplier_barcode`
+   */
+  getFieldValue(product, key) {
+    if (!product) return '';
+    if (key === 'supplier_barcode') {
+      const val = product.supplier_barcode !== undefined ? product.supplier_barcode : (product.barcode || '');
+      return val === '-' ? '' : val;
+    }
+    return product[key] || '';
+  },
+
   /**
    * Parse an uploaded file (CSV, XLSX, XLS, JSON)
    * @param {File} file
@@ -69,7 +82,7 @@ const ImportExportManager = {
   csvToArray(text) {
     const p = '', row = [''], ret = [row];
     let i = 0, s = true, l = 0;
-    
+
     // Auto-detect delimiter (, or ;)
     let delimiter = ',';
     const firstLine = text.split(/\r\n|\n/)[0];
@@ -164,13 +177,38 @@ const ImportExportManager = {
    */
   generateAutoMapping(headers) {
     const mapping = {};
+    const usedHeaders = new Set();
+    const cleanHeader = (h) => h.toLowerCase().replace(/[-_]/g, ' ').replace(/\s+/g, ' ').trim();
+
+    // Exact matches first so e.g. "Customer Barcode" does not get claimed by generic "barcode" alias
     FIELD_DEFINITIONS.forEach(fieldDef => {
-      const match = headers.find(h => {
-        const clean = h.toLowerCase().replace(/[-_]/g, ' ').replace(/\s+/g, ' ').trim();
-        return fieldDef.aliases.some(alias => clean === alias || clean.includes(alias));
+      const exactMatch = headers.find(h => {
+        if (usedHeaders.has(h)) return false;
+        const clean = cleanHeader(h);
+        return fieldDef.aliases.some(alias => clean === alias);
       });
-      mapping[fieldDef.key] = match || '';
+      if (exactMatch) {
+        mapping[fieldDef.key] = exactMatch;
+        usedHeaders.add(exactMatch);
+      }
     });
+
+    // Substring fallback for remaining fields
+    FIELD_DEFINITIONS.forEach(fieldDef => {
+      if (mapping[fieldDef.key]) return;
+      const partialMatch = headers.find(h => {
+        if (usedHeaders.has(h)) return false;
+        const clean = cleanHeader(h);
+        return fieldDef.aliases.some(alias => clean.includes(alias));
+      });
+      if (partialMatch) {
+        mapping[fieldDef.key] = partialMatch;
+        usedHeaders.add(partialMatch);
+      } else {
+        mapping[fieldDef.key] = '';
+      }
+    });
+
     return mapping;
   },
 
@@ -188,6 +226,9 @@ const ImportExportManager = {
       FIELD_DEFINITIONS.forEach(def => {
         const sourceHeader = columnMapping[def.key];
         let val = sourceHeader && row[sourceHeader] !== undefined ? String(row[sourceHeader]).trim() : '';
+        if ((def.key === 'supplier_barcode' || def.key === 'customer_barcode') && ['-', '—', '–', 'n/a', 'na', 'none', 'null'].includes(val.toLowerCase())) {
+          val = '';
+        }
         product[def.key] = val;
       });
 
@@ -255,7 +296,7 @@ const ImportExportManager = {
 
     products.forEach(p => {
       const row = fields.map(f => {
-        let val = p[f.key] || '';
+        let val = this.getFieldValue(p, f.key);
         // Escape quotes
         val = String(val).replace(/"/g, '""');
         return `"${val}"`;
@@ -278,7 +319,7 @@ const ImportExportManager = {
     const data = products.map(p => {
       const obj = {};
       fields.forEach(f => {
-        obj[f.label] = p[f.key] || '';
+        obj[f.label] = this.getFieldValue(p, f.key);
       });
       return obj;
     });
@@ -289,7 +330,7 @@ const ImportExportManager = {
       const colWidths = fields.map(f => {
         let max = f.label.length;
         products.forEach(p => {
-          const l = String(p[f.key] || '').length;
+          const l = String(this.getFieldValue(p, f.key)).length;
           if (l > max) max = l;
         });
         return { wch: Math.min(Math.max(max + 2, 12), 40) };
@@ -314,7 +355,7 @@ const ImportExportManager = {
       exportData = products.map(p => {
         const obj = { id: p.id };
         selectedFields.forEach(k => {
-          obj[k] = p[k] || '';
+          obj[k] = this.getFieldValue(p, k);
         });
         return obj;
       });
@@ -334,7 +375,8 @@ const ImportExportManager = {
         category: 'Smartphones',
         sku: 'APL-IP15P-256',
         name: 'iPhone 15 Pro Max 256GB Natural Titanium',
-        barcode: '195949038291',
+        supplier_barcode: '195949038291',
+        customer_barcode: '6281000100011',
         supplier_code: 'SUP-APL-01',
         image1: 'https://images.unsplash.com/photo-1695048133142-1a20484d2569?w=500&auto=format&fit=crop&q=80',
         image2: 'https://images.unsplash.com/photo-1510557880182-3d4d3cba35a5?w=500&auto=format&fit=crop&q=80',
@@ -349,7 +391,8 @@ const ImportExportManager = {
         category: 'Electronics',
         sku: 'SAM-S24U-512',
         name: 'Samsung Galaxy S24 Ultra 512GB Titanium Black',
-        barcode: '8806095392011',
+        supplier_barcode: '8806095392011',
+        customer_barcode: '6281000100028',
         supplier_code: 'SUP-SAM-88',
         image1: 'https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=500&auto=format&fit=crop&q=80',
         image2: 'https://images.unsplash.com/photo-1580910051074-3eb694886505?w=500&auto=format&fit=crop&q=80',
@@ -364,7 +407,8 @@ const ImportExportManager = {
         category: 'Audio',
         sku: 'SNY-WH1000XM5',
         name: 'Sony WH-1000XM5 Wireless Noise Canceling Headphones',
-        barcode: '027242924048',
+        supplier_barcode: '027242924048',
+        customer_barcode: '6281000100035',
         supplier_code: 'SUP-SNY-33',
         image1: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500&auto=format&fit=crop&q=80',
         image2: 'https://images.unsplash.com/photo-1484704849700-f032a568e944?w=500&auto=format&fit=crop&q=80',

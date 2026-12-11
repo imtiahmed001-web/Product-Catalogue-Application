@@ -1,6 +1,6 @@
 /**
  * Al_Barkat Trading LLC - Main Product Catalog Application Logic
- * Master dataset: Al Barakat 13-Attribute Catalog with SKU Images
+ * Master dataset: Al Barakat 14-Attribute Catalog with SKU Images
  */
 
 /**
@@ -25,6 +25,37 @@ const STANDARD_SUPPLIERS = [
   'NINGBO HAWARD RAZOR CO.,LTD.',
   'Dongguan Wontravel Electric Co., Ltd'
 ];
+
+/**
+ * Returns true when a field has a meaningful non-placeholder value
+ * (ignores blank strings, "-", "—", "N/A", "none", "null").
+ */
+function hasRealValue(val) {
+  if (val === null || val === undefined) return false;
+  const s = String(val).trim();
+  if (!s) return false;
+  return !['-', '—', '–', 'n/a', 'na', 'none', 'null', 'nil'].includes(s.toLowerCase());
+}
+
+/**
+ * Normalizes a product record to use `supplier_barcode` & `customer_barcode`
+ * while staying backward-compatible with legacy `barcode` records.
+ */
+function normalizeProduct(p) {
+  if (!p || typeof p !== 'object') return p;
+  const rawSupBc = p.supplier_barcode !== undefined ? p.supplier_barcode : (p.barcode !== undefined ? p.barcode : '');
+  const supplier_barcode = hasRealValue(rawSupBc) ? String(rawSupBc).trim() : '';
+  const customer_barcode = hasRealValue(p.customer_barcode) ? String(p.customer_barcode).trim() : '';
+  const normalized = {
+    ...p,
+    supplier_barcode,
+    customer_barcode
+  };
+  delete normalized.barcode;
+  if (normalized.image1 && normalized.image1.startsWith('blob:')) normalized.image1 = '';
+  if (normalized.image2 && normalized.image2.startsWith('blob:')) normalized.image2 = '';
+  return normalized;
+}
 
 /**
  * High-Capacity Persistent IndexedDB Catalog Database
@@ -219,6 +250,8 @@ const ImageResolver = {
       product.alt_sku_2,
       product.alt_sku_3,
       product.saudi_sku ? product.saudi_sku.replace(/^KSA-?/i, '') : null,
+      product.supplier_barcode,
+      product.customer_barcode,
       product.barcode,
       product.name
     ].filter(Boolean);
@@ -311,6 +344,12 @@ class AppState {
     this.filterBrand = 'all';
     this.filterCategory = 'all';
     this.filterSupplier = 'all';
+    this.filterPhoto = 'all';
+    this.filterSupplierBarcode = 'all';
+    this.filterCustomerBarcode = 'all';
+    this.filterSaudiSku = 'all';
+    this.filterAltSku = 'all';
+    this.filterSupplierCode = 'all';
     this.sortColumn = 'name';
     this.sortDirection = 'asc';
     this.currentPage = 1;
@@ -358,18 +397,12 @@ class AppState {
       // C) Local DB is empty
       if (remoteCatalog && Array.isArray(remoteCatalog.products) && remoteCatalog.products.length > 0) {
         if (!localHasEdits || remoteVersion > localVersion || !dbProducts || dbProducts.length === 0) {
-          this.products = remoteCatalog.products;
+          this.products = remoteCatalog.products.map(normalizeProduct);
           this.catalogVersion = remoteVersion;
           this.hasUnpublishedEdits = false;
           localStorage.setItem('albarkat_catalog_version', remoteVersion.toString());
           localStorage.removeItem('albarkat_has_unpublished_edits');
           await CatalogDB.saveAllProducts(this.products);
-          
-          // Clean blobs
-          this.products.forEach(p => {
-            if (p.image1 && p.image1.startsWith('blob:')) p.image1 = '';
-            if (p.image2 && p.image2.startsWith('blob:')) p.image2 = '';
-          });
           ImageResolver.autoLinkAll(this.products, false);
           if (typeof AppUI !== 'undefined' && AppUI.updateSyncStatusBadge) {
             AppUI.updateSyncStatusBadge('synced', `Synced with GitHub (v${remoteVersion})`);
@@ -380,7 +413,7 @@ class AppState {
 
       // 2. If local has existing IndexedDB products, use them
       if (dbProducts && Array.isArray(dbProducts) && dbProducts.length > 0) {
-        this.products = dbProducts;
+        this.products = dbProducts.map(normalizeProduct);
         this.catalogVersion = localVersion;
         this.hasUnpublishedEdits = localHasEdits;
         if (typeof AppUI !== 'undefined' && AppUI.updateSyncStatusBadge) {
@@ -390,23 +423,15 @@ class AppState {
             AppUI.updateSyncStatusBadge('synced', `Synced (v${localVersion})`);
           }
         }
-        this.products.forEach(p => {
-          if (p.image1 && p.image1.startsWith('blob:')) p.image1 = '';
-          if (p.image2 && p.image2.startsWith('blob:')) p.image2 = '';
-        });
         ImageResolver.autoLinkAll(this.products, false);
         return;
       }
 
       // 3. Fallback: Load Master Catalog from initial-catalog.js (912 products)
       if (masterData.length > 0) {
-        this.products = JSON.parse(JSON.stringify(masterData));
+        this.products = JSON.parse(JSON.stringify(masterData)).map(normalizeProduct);
         this.catalogVersion = 3;
         localStorage.setItem('albarkat_catalog_version', '3');
-        this.products.forEach(p => {
-          if (p.image1 && p.image1.startsWith('blob:')) p.image1 = '';
-          if (p.image2 && p.image2.startsWith('blob:')) p.image2 = '';
-        });
         await CatalogDB.saveAllProducts(this.products);
         ImageResolver.autoLinkAll(this.products, false);
         return;
@@ -415,7 +440,7 @@ class AppState {
     } catch (e) {
       console.error('Failed to load from storage:', e);
       if (typeof ALBARAKAT_CATALOG_DATA !== 'undefined') {
-        this.products = JSON.parse(JSON.stringify(ALBARAKAT_CATALOG_DATA));
+        this.products = JSON.parse(JSON.stringify(ALBARAKAT_CATALOG_DATA)).map(normalizeProduct);
       } else {
         this.products = [];
       }
@@ -470,14 +495,18 @@ class AppState {
     const q = this.searchQuery.trim().toLowerCase();
 
     return this.products.filter(p => {
-      // Search matching across all 13 fields
+      const supBarcode = hasRealValue(p.supplier_barcode) ? String(p.supplier_barcode) : (hasRealValue(p.barcode) ? String(p.barcode) : '');
+      const custBarcode = hasRealValue(p.customer_barcode) ? String(p.customer_barcode) : '';
+
+      // Search matching across all 14 fields
       if (q) {
         const match =
           (p.name && p.name.toLowerCase().includes(q)) ||
           (p.sku && p.sku.toLowerCase().includes(q)) ||
           (p.brand && p.brand.toLowerCase().includes(q)) ||
           (p.category && p.category.toLowerCase().includes(q)) ||
-          (p.barcode && p.barcode.toLowerCase().includes(q)) ||
+          (supBarcode && supBarcode.toLowerCase().includes(q)) ||
+          (custBarcode && custBarcode.toLowerCase().includes(q)) ||
           (p.supplier_code && p.supplier_code.toLowerCase().includes(q)) ||
           (p.supplier_name && p.supplier_name.toLowerCase().includes(q)) ||
           (p.saudi_sku && p.saudi_sku.toLowerCase().includes(q)) ||
@@ -501,6 +530,48 @@ class AppState {
       // Supplier filter
       if (this.filterSupplier !== 'all' && p.supplier_name !== this.filterSupplier) {
         return false;
+      }
+
+      // Photo completeness filter
+      if (this.filterPhoto !== 'all') {
+        const hasPhoto = hasRealValue(p.image1) || hasRealValue(p.image2);
+        if (this.filterPhoto === 'with' && !hasPhoto) return false;
+        if (this.filterPhoto === 'without' && hasPhoto) return false;
+      }
+
+      // Supplier Barcode completeness filter
+      if (this.filterSupplierBarcode !== 'all') {
+        const hasSupBc = Boolean(supBarcode);
+        if (this.filterSupplierBarcode === 'with' && !hasSupBc) return false;
+        if (this.filterSupplierBarcode === 'without' && hasSupBc) return false;
+      }
+
+      // Customer Barcode completeness filter
+      if (this.filterCustomerBarcode !== 'all') {
+        const hasCustBc = Boolean(custBarcode);
+        if (this.filterCustomerBarcode === 'with' && !hasCustBc) return false;
+        if (this.filterCustomerBarcode === 'without' && hasCustBc) return false;
+      }
+
+      // Saudi SKU completeness filter
+      if (this.filterSaudiSku !== 'all') {
+        const hasSaudi = hasRealValue(p.saudi_sku);
+        if (this.filterSaudiSku === 'with' && !hasSaudi) return false;
+        if (this.filterSaudiSku === 'without' && hasSaudi) return false;
+      }
+
+      // Alternative SKU completeness filter
+      if (this.filterAltSku !== 'all') {
+        const hasAlt = hasRealValue(p.alt_sku_1) || hasRealValue(p.alt_sku_2) || hasRealValue(p.alt_sku_3);
+        if (this.filterAltSku === 'with' && !hasAlt) return false;
+        if (this.filterAltSku === 'without' && hasAlt) return false;
+      }
+
+      // Supplier Code completeness filter
+      if (this.filterSupplierCode !== 'all') {
+        const hasSupCode = hasRealValue(p.supplier_code);
+        if (this.filterSupplierCode === 'with' && !hasSupCode) return false;
+        if (this.filterSupplierCode === 'without' && hasSupCode) return false;
       }
 
       return true;
@@ -556,24 +627,33 @@ window.AppState = AppState;
  * Barcode Drawing Helper
  */
 const BarcodeHelper = {
-  renderBarcodeToSvg(svgElement, value, format = 'CODE128') {
+  renderBarcodeToSvg(svgElement, value, options = {}) {
     if (!svgElement) return;
     const cleanVal = String(value || '').trim();
-    if (!cleanVal) {
+    if (!hasRealValue(cleanVal)) {
       svgElement.innerHTML = '';
       return;
     }
+
+    const opts = typeof options === 'string' ? {} : (options || {});
+    const {
+      displayValue = true,
+      height = 38,
+      width = 1.5,
+      fontSize = 12,
+      margin = 4
+    } = opts;
 
     if (typeof JsBarcode !== 'undefined') {
       try {
         JsBarcode(svgElement, cleanVal, {
           format: 'CODE128',
           lineColor: '#1e293b',
-          width: 1.5,
-          height: 38,
-          displayValue: true,
-          fontSize: 12,
-          margin: 4
+          width,
+          height,
+          displayValue,
+          fontSize,
+          margin
         });
         return;
       } catch (e) {
@@ -582,10 +662,10 @@ const BarcodeHelper = {
     }
 
     // Pure SVG fallback renderer if JsBarcode is offline/error
-    this.renderFallbackBarcodeSvg(svgElement, cleanVal);
+    this.renderFallbackBarcodeSvg(svgElement, cleanVal, displayValue);
   },
 
-  renderFallbackBarcodeSvg(svgElement, value) {
+  renderFallbackBarcodeSvg(svgElement, value, displayValue = true) {
     let hash = 0;
     for (let i = 0; i < value.length; i++) hash = (hash << 5) - hash + value.charCodeAt(i);
     
@@ -599,10 +679,11 @@ const BarcodeHelper = {
       x += (bit > 0 ? bit * 1.5 : 2) + 2;
     }
 
-    svgElement.setAttribute('viewBox', `0 0 ${x + 10} 48`);
+    const viewHeight = displayValue ? 48 : 38;
+    svgElement.setAttribute('viewBox', `0 0 ${x + 10} ${viewHeight}`);
     svgElement.innerHTML = `
       ${barsHtml}
-      <text x="${(x + 10) / 2}" y="44" text-anchor="middle" font-family="monospace" font-size="10" fill="#475569">${AppUI.escapeHtml(value)}</text>
+      ${displayValue ? `<text x="${(x + 10) / 2}" y="44" text-anchor="middle" font-family="monospace" font-size="10" fill="#475569">${AppUI.escapeHtml(value)}</text>` : ''}
     `;
   }
 };
@@ -995,6 +1076,7 @@ const AppUI = {
         if (clearSearchBtn) {
           clearSearchBtn.style.display = state.searchQuery ? 'block' : 'none';
         }
+        this.syncCompletenessPillsUI();
         this.renderCatalog();
         this.renderStats();
       });
@@ -1006,6 +1088,7 @@ const AppUI = {
         state.searchQuery = '';
         clearSearchBtn.style.display = 'none';
         state.currentPage = 1;
+        this.syncCompletenessPillsUI();
         this.renderCatalog();
         this.renderStats();
       });
@@ -1017,6 +1100,7 @@ const AppUI = {
       filterBrand.addEventListener('change', (e) => {
         state.filterBrand = e.target.value;
         state.currentPage = 1;
+        this.syncCompletenessPillsUI();
         this.renderCatalog();
         this.renderActiveFilterChips();
       });
@@ -1027,6 +1111,7 @@ const AppUI = {
       filterCategory.addEventListener('change', (e) => {
         state.filterCategory = e.target.value;
         state.currentPage = 1;
+        this.syncCompletenessPillsUI();
         this.renderCatalog();
         this.renderActiveFilterChips();
       });
@@ -1037,10 +1122,37 @@ const AppUI = {
       filterSupplier.addEventListener('change', (e) => {
         state.filterSupplier = e.target.value;
         state.currentPage = 1;
+        this.syncCompletenessPillsUI();
         this.renderCatalog();
         this.renderActiveFilterChips();
       });
     }
+
+    // Completeness filter pills
+    const completenessBindings = [
+      ['filterPhoto', 'filterPhoto'],
+      ['filterSupplierBarcode', 'filterSupplierBarcode'],
+      ['filterCustomerBarcode', 'filterCustomerBarcode'],
+      ['filterSaudiSku', 'filterSaudiSku'],
+      ['filterAltSku', 'filterAltSku'],
+      ['filterSupplierCode', 'filterSupplierCode']
+    ];
+    completenessBindings.forEach(([elId, stateProp]) => {
+      document.getElementById(elId)?.addEventListener('change', (e) => {
+        state[stateProp] = e.target.value;
+        state.currentPage = 1;
+        this.syncCompletenessPillsUI();
+        this.renderActiveFilterChips();
+        this.renderCatalog();
+      });
+    });
+
+    // Per page selector
+    document.getElementById('pageSizeSelect')?.addEventListener('change', (e) => {
+      state.pageSize = parseInt(e.target.value, 10) || 10;
+      state.currentPage = 1;
+      this.renderCatalog();
+    });
 
     // View toggles
     document.getElementById('viewTableBtn')?.addEventListener('click', () => this.switchView('table'));
@@ -1062,8 +1174,11 @@ const AppUI = {
 
     // Product Modal form events
     document.getElementById('productForm')?.addEventListener('submit', (e) => this.handleProductFormSubmit(e));
-    document.getElementById('formBarcode')?.addEventListener('input', (e) => {
-      BarcodeHelper.renderBarcodeToSvg(document.getElementById('formLiveBarcode'), e.target.value || 'SAMPLE-BARCODE');
+    document.getElementById('formSupplierBarcode')?.addEventListener('input', (e) => {
+      BarcodeHelper.renderBarcodeToSvg(document.getElementById('formLiveSupplierBarcode'), e.target.value || 'SAMPLE-SUP-BC');
+    });
+    document.getElementById('formCustomerBarcode')?.addEventListener('input', (e) => {
+      BarcodeHelper.renderBarcodeToSvg(document.getElementById('formLiveCustomerBarcode'), e.target.value || 'SAMPLE-CUST-BC');
     });
 
     document.getElementById('formSku')?.addEventListener('input', (e) => {
@@ -1183,6 +1298,8 @@ const AppUI = {
         p.alt_sku_2 ? p.alt_sku_2.toLowerCase().replace(/-1$/g, '') : null,
         p.alt_sku_3 ? p.alt_sku_3.toLowerCase().replace(/-1$/g, '') : null,
         p.saudi_sku ? p.saudi_sku.toLowerCase().replace(/^ksa-?/i, '').replace(/-1$/g, '') : null,
+        p.supplier_barcode ? p.supplier_barcode.trim().toLowerCase() : null,
+        p.customer_barcode ? p.customer_barcode.trim().toLowerCase() : null,
         p.barcode ? p.barcode.trim().toLowerCase() : null
       ].filter(Boolean);
 
@@ -1350,7 +1467,7 @@ const AppUI = {
 
   downloadUpdatedCatalogFile() {
     const jsonStr = JSON.stringify(state.products, null, 2);
-    const jsContent = `/** Preloaded Al Barakat Catalog with all 13 fields and image paths **/\nconst ALBARAKAT_CATALOG_DATA = ${jsonStr};\n`;
+    const jsContent = `/** Preloaded Al Barakat Catalog with all 14 fields and image paths **/\nconst ALBARAKAT_CATALOG_DATA = ${jsonStr};\n`;
     ImportExportManager.downloadBlob(
       new Blob([jsContent], { type: 'text/javascript;charset=utf-8;' }),
       'initial-catalog.js'
@@ -1399,6 +1516,50 @@ const AppUI = {
       suppSelect.innerHTML = '<option value="all">All Suppliers</option>' +
         state.getUniqueSuppliers().map(s => `<option value="${this.escapeHtml(s)}" ${s === current ? 'selected' : ''}>${this.escapeHtml(s)}</option>`).join('');
     }
+
+    this.syncCompletenessPillsUI();
+  },
+
+  syncCompletenessPillsUI() {
+    const pillMap = [
+      ['filterPhoto', state.filterPhoto],
+      ['filterSupplierBarcode', state.filterSupplierBarcode],
+      ['filterCustomerBarcode', state.filterCustomerBarcode],
+      ['filterSaudiSku', state.filterSaudiSku],
+      ['filterAltSku', state.filterAltSku],
+      ['filterSupplierCode', state.filterSupplierCode]
+    ];
+
+    pillMap.forEach(([id, val]) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.value = val;
+      el.classList.toggle('is-active', val !== 'all');
+      el.setAttribute('data-state', val);
+    });
+
+    const pageSizeSelect = document.getElementById('pageSizeSelect');
+    if (pageSizeSelect) {
+      pageSizeSelect.value = String(state.pageSize);
+    }
+
+    const hasAnyFilter = Boolean(
+      state.searchQuery.trim() ||
+      state.filterBrand !== 'all' ||
+      state.filterCategory !== 'all' ||
+      state.filterSupplier !== 'all' ||
+      state.filterPhoto !== 'all' ||
+      state.filterSupplierBarcode !== 'all' ||
+      state.filterCustomerBarcode !== 'all' ||
+      state.filterSaudiSku !== 'all' ||
+      state.filterAltSku !== 'all' ||
+      state.filterSupplierCode !== 'all'
+    );
+
+    const resetBtn = document.getElementById('btnResetFilters');
+    if (resetBtn) {
+      resetBtn.style.display = hasAnyFilter ? 'inline-flex' : 'none';
+    }
   },
 
   renderActiveFilterChips() {
@@ -1414,6 +1575,24 @@ const AppUI = {
     }
     if (state.filterSupplier !== 'all') {
       chips.push({ label: `Supplier: ${state.filterSupplier}`, key: 'supplier' });
+    }
+    if (state.filterPhoto !== 'all') {
+      chips.push({ label: `Photo: ${state.filterPhoto === 'with' ? 'With Photo' : 'Without Photo'}`, key: 'photo' });
+    }
+    if (state.filterSupplierBarcode !== 'all') {
+      chips.push({ label: `Supplier Barcode: ${state.filterSupplierBarcode === 'with' ? 'With Barcode' : 'Without Barcode'}`, key: 'supplier_barcode' });
+    }
+    if (state.filterCustomerBarcode !== 'all') {
+      chips.push({ label: `Customer Barcode: ${state.filterCustomerBarcode === 'with' ? 'With Barcode' : 'Without Barcode'}`, key: 'customer_barcode' });
+    }
+    if (state.filterSaudiSku !== 'all') {
+      chips.push({ label: `Saudi SKU: ${state.filterSaudiSku === 'with' ? 'With Saudi SKU' : 'Without Saudi SKU'}`, key: 'saudi_sku' });
+    }
+    if (state.filterAltSku !== 'all') {
+      chips.push({ label: `Alt SKU: ${state.filterAltSku === 'with' ? 'With Alt SKU' : 'Without Alt SKU'}`, key: 'alt_sku' });
+    }
+    if (state.filterSupplierCode !== 'all') {
+      chips.push({ label: `Supplier Code: ${state.filterSupplierCode === 'with' ? 'With Code' : 'Without Code'}`, key: 'supplier_code' });
     }
 
     if (chips.length === 0) {
@@ -1437,6 +1616,13 @@ const AppUI = {
     if (key === 'brand') state.filterBrand = 'all';
     if (key === 'category') state.filterCategory = 'all';
     if (key === 'supplier') state.filterSupplier = 'all';
+    if (key === 'photo') state.filterPhoto = 'all';
+    if (key === 'supplier_barcode') state.filterSupplierBarcode = 'all';
+    if (key === 'customer_barcode') state.filterCustomerBarcode = 'all';
+    if (key === 'saudi_sku') state.filterSaudiSku = 'all';
+    if (key === 'alt_sku') state.filterAltSku = 'all';
+    if (key === 'supplier_code') state.filterSupplierCode = 'all';
+    state.currentPage = 1;
     this.renderFilterDropdowns();
     this.renderActiveFilterChips();
     this.renderCatalog();
@@ -1446,10 +1632,18 @@ const AppUI = {
     state.filterBrand = 'all';
     state.filterCategory = 'all';
     state.filterSupplier = 'all';
+    state.filterPhoto = 'all';
+    state.filterSupplierBarcode = 'all';
+    state.filterCustomerBarcode = 'all';
+    state.filterSaudiSku = 'all';
+    state.filterAltSku = 'all';
+    state.filterSupplierCode = 'all';
     state.searchQuery = '';
+    state.currentPage = 1;
     const searchInput = document.getElementById('globalSearchInput');
     if (searchInput) searchInput.value = '';
-    document.getElementById('clearSearchBtn').style.display = 'none';
+    const clearBtn = document.getElementById('clearSearchBtn');
+    if (clearBtn) clearBtn.style.display = 'none';
     this.renderFilterDropdowns();
     this.renderActiveFilterChips();
     this.renderCatalog();
@@ -1469,6 +1663,10 @@ const AppUI = {
     const emptyState = document.getElementById('catalogEmptyState');
     const paginationContainer = document.getElementById('paginationControls');
     const paginationInfo = document.getElementById('paginationInfo');
+    const matchCountEl = document.getElementById('filteredMatchCount');
+    if (matchCountEl) {
+      matchCountEl.textContent = totalCount.toLocaleString();
+    }
 
     if (totalCount === 0) {
       if (tableWrapper) tableWrapper.style.display = 'none';
@@ -1574,15 +1772,32 @@ const AppUI = {
             ` : `<span class="text-xs text-slate-400">—</span>`}
           </td>
           <td>
-            ${p.barcode ? `
-              <div class="barcode-preview-box" title="Barcode: ${this.escapeHtml(p.barcode)}">
-                <svg id="barcode-table-${p.id}" class="barcode-svg-mini"></svg>
-                <div class="flex items-center gap-1">
-                  <span class="text-xs font-mono text-slate-600">${this.escapeHtml(p.barcode)}</span>
-                  <button class="copy-icon-btn" onclick="AppUI.copyText('${this.escapeHtml(p.barcode)}', 'Barcode copied!')" title="Copy Barcode">📋</button>
+            ${(() => {
+              const supBc = hasRealValue(p.supplier_barcode) ? String(p.supplier_barcode).trim() : (hasRealValue(p.barcode) ? String(p.barcode).trim() : '');
+              return supBc ? `
+                <div class="barcode-preview-box" title="Supplier Barcode: ${this.escapeHtml(supBc)}">
+                  <svg id="barcode-sup-table-${p.id}" class="barcode-svg-mini"></svg>
+                  <div class="barcode-value-row">
+                    <span class="barcode-value-text">${this.escapeHtml(supBc)}</span>
+                    <button class="copy-icon-btn" onclick="AppUI.copyText('${this.escapeHtml(supBc)}', 'Supplier Barcode copied!')" title="Copy Supplier Barcode">📋</button>
+                  </div>
                 </div>
-              </div>
-            ` : `<span class="text-xs text-slate-400">—</span>`}
+              ` : `<span class="text-xs text-slate-400">—</span>`;
+            })()}
+          </td>
+          <td>
+            ${(() => {
+              const custBc = hasRealValue(p.customer_barcode) ? String(p.customer_barcode).trim() : '';
+              return custBc ? `
+                <div class="barcode-preview-box" title="Customer Barcode: ${this.escapeHtml(custBc)}">
+                  <svg id="barcode-cust-table-${p.id}" class="barcode-svg-mini"></svg>
+                  <div class="barcode-value-row">
+                    <span class="barcode-value-text">${this.escapeHtml(custBc)}</span>
+                    <button class="copy-icon-btn" onclick="AppUI.copyText('${this.escapeHtml(custBc)}', 'Customer Barcode copied!')" title="Copy Customer Barcode">📋</button>
+                  </div>
+                </div>
+              ` : `<span class="text-xs text-slate-400">—</span>`;
+            })()}
           </td>
           <td>
             <div>
@@ -1602,10 +1817,15 @@ const AppUI = {
       `;
     }).join('');
 
-    // Trigger barcode SVGs rendering in table
+    // Trigger barcode SVGs rendering in table (displayValue: false avoids duplicating text above the single number row)
     items.forEach(p => {
-      if (p.barcode) {
-        BarcodeHelper.renderBarcodeToSvg(document.getElementById(`barcode-table-${p.id}`), p.barcode);
+      const supBc = hasRealValue(p.supplier_barcode) ? String(p.supplier_barcode).trim() : (hasRealValue(p.barcode) ? String(p.barcode).trim() : '');
+      const custBc = hasRealValue(p.customer_barcode) ? String(p.customer_barcode).trim() : '';
+      if (supBc) {
+        BarcodeHelper.renderBarcodeToSvg(document.getElementById(`barcode-sup-table-${p.id}`), supBc, { displayValue: false, height: 26, width: 1.25, margin: 2 });
+      }
+      if (custBc) {
+        BarcodeHelper.renderBarcodeToSvg(document.getElementById(`barcode-cust-table-${p.id}`), custBc, { displayValue: false, height: 26, width: 1.25, margin: 2 });
       }
     });
   },
@@ -1655,11 +1875,30 @@ const AppUI = {
               </div>
             ` : ''}
 
-            ${p.barcode ? `
-              <div class="card-barcode-wrap">
-                <svg id="barcode-card-${p.id}"></svg>
-              </div>
-            ` : ''}
+            ${(() => {
+              const supBc = hasRealValue(p.supplier_barcode) ? String(p.supplier_barcode).trim() : (hasRealValue(p.barcode) ? String(p.barcode).trim() : '');
+              const custBc = hasRealValue(p.customer_barcode) ? String(p.customer_barcode).trim() : '';
+              return `
+                ${supBc ? `
+                  <div class="card-barcode-wrap">
+                    <div class="card-barcode-header">
+                      <span>Supplier Barcode</span>
+                      <button class="copy-icon-btn" onclick="AppUI.copyText('${this.escapeHtml(supBc)}', 'Supplier Barcode copied!')" title="Copy Supplier Barcode">📋</button>
+                    </div>
+                    <svg id="barcode-sup-card-${p.id}"></svg>
+                  </div>
+                ` : ''}
+                ${custBc ? `
+                  <div class="card-barcode-wrap">
+                    <div class="card-barcode-header">
+                      <span>Customer Barcode</span>
+                      <button class="copy-icon-btn" onclick="AppUI.copyText('${this.escapeHtml(custBc)}', 'Customer Barcode copied!')" title="Copy Customer Barcode">📋</button>
+                    </div>
+                    <svg id="barcode-cust-card-${p.id}"></svg>
+                  </div>
+                ` : ''}
+              `;
+            })()}
 
             <div class="text-xs text-slate-600 flex justify-between items-center mt-auto pt-2 border-t border-slate-100">
               <span class="font-medium truncate" title="Supplier">${this.escapeHtml(p.supplier_name || 'AL BARAKAT TRADING LLC')}</span>
@@ -1681,8 +1920,13 @@ const AppUI = {
 
     // Trigger barcodes rendering in grid cards
     items.forEach(p => {
-      if (p.barcode) {
-        BarcodeHelper.renderBarcodeToSvg(document.getElementById(`barcode-card-${p.id}`), p.barcode);
+      const supBc = hasRealValue(p.supplier_barcode) ? String(p.supplier_barcode).trim() : (hasRealValue(p.barcode) ? String(p.barcode).trim() : '');
+      const custBc = hasRealValue(p.customer_barcode) ? String(p.customer_barcode).trim() : '';
+      if (supBc) {
+        BarcodeHelper.renderBarcodeToSvg(document.getElementById(`barcode-sup-card-${p.id}`), supBc, { displayValue: true, height: 32, width: 1.3, fontSize: 11, margin: 3 });
+      }
+      if (custBc) {
+        BarcodeHelper.renderBarcodeToSvg(document.getElementById(`barcode-cust-card-${p.id}`), custBc, { displayValue: true, height: 32, width: 1.3, fontSize: 11, margin: 3 });
       }
     });
   },
@@ -1734,7 +1978,10 @@ const AppUI = {
       document.getElementById('formCategory').value = product.category || '';
       document.getElementById('formSku').value = product.sku || '';
       document.getElementById('formName').value = product.name || '';
-      document.getElementById('formBarcode').value = product.barcode || '';
+      const supBc = hasRealValue(product.supplier_barcode) ? product.supplier_barcode : (hasRealValue(product.barcode) ? product.barcode : '');
+      const custBc = hasRealValue(product.customer_barcode) ? product.customer_barcode : '';
+      document.getElementById('formSupplierBarcode').value = supBc;
+      document.getElementById('formCustomerBarcode').value = custBc;
       document.getElementById('formSupplierCode').value = product.supplier_code || '';
       document.getElementById('formAltSku1').value = product.alt_sku_1 || '';
       document.getElementById('formAltSku2').value = product.alt_sku_2 || '';
@@ -1746,11 +1993,13 @@ const AppUI = {
       this.setImageUploaderValue('image1', product.image1 || '');
       this.setImageUploaderValue('image2', product.image2 || '');
 
-      BarcodeHelper.renderBarcodeToSvg(document.getElementById('formLiveBarcode'), product.barcode || 'SAMPLE-BARCODE');
+      BarcodeHelper.renderBarcodeToSvg(document.getElementById('formLiveSupplierBarcode'), supBc || 'SAMPLE-SUP-BC');
+      BarcodeHelper.renderBarcodeToSvg(document.getElementById('formLiveCustomerBarcode'), custBc || 'SAMPLE-CUST-BC');
       this.populateFormSuggestions(product.brand || '', product.category || '', product.supplier_name || '');
     } else {
       modalTitle.textContent = 'Create New Product';
-      BarcodeHelper.renderBarcodeToSvg(document.getElementById('formLiveBarcode'), 'SAMPLE-BARCODE');
+      BarcodeHelper.renderBarcodeToSvg(document.getElementById('formLiveSupplierBarcode'), 'SAMPLE-SUP-BC');
+      BarcodeHelper.renderBarcodeToSvg(document.getElementById('formLiveCustomerBarcode'), 'SAMPLE-CUST-BC');
       this.populateFormSuggestions('', '', '');
     }
 
@@ -1791,7 +2040,10 @@ const AppUI = {
     const name = document.getElementById('formName').value.trim();
     const brand = document.getElementById('formBrand').value.trim();
     const category = document.getElementById('formCategory').value.trim();
-    const barcode = document.getElementById('formBarcode').value.trim();
+    const rawSupBc = document.getElementById('formSupplierBarcode').value.trim();
+    const rawCustBc = document.getElementById('formCustomerBarcode').value.trim();
+    const supplier_barcode = hasRealValue(rawSupBc) ? rawSupBc : '';
+    const customer_barcode = hasRealValue(rawCustBc) ? rawCustBc : '';
     const supplier_code = document.getElementById('formSupplierCode').value.trim();
     const alt_sku_1 = document.getElementById('formAltSku1').value.trim();
     const alt_sku_2 = document.getElementById('formAltSku2').value.trim();
@@ -1808,7 +2060,7 @@ const AppUI = {
 
     // Auto-link image if left blank and available in sku_images
     if (!image1 && !image2) {
-      const autoImgs = ImageResolver.findImagesForProduct({ sku, alt_sku_1, alt_sku_2, alt_sku_3, saudi_sku, barcode, name });
+      const autoImgs = ImageResolver.findImagesForProduct({ sku, alt_sku_1, alt_sku_2, alt_sku_3, saudi_sku, supplier_barcode, customer_barcode, name });
       if (autoImgs.image1) image1 = autoImgs.image1;
       if (autoImgs.image2) image2 = autoImgs.image2;
     }
@@ -1825,20 +2077,22 @@ const AppUI = {
       // Update
       const idx = state.products.findIndex(p => p.id === state.currentEditingId);
       if (idx !== -1) {
-        state.products[idx] = {
+        const updated = {
           ...state.products[idx],
-          brand, category, sku, name, barcode, supplier_code,
+          brand, category, sku, name, supplier_barcode, customer_barcode, supplier_code,
           image1, image2, alt_sku_1, alt_sku_2, alt_sku_3,
           saudi_sku, supplier_name,
           updated_at: new Date().toISOString()
         };
+        delete updated.barcode;
+        state.products[idx] = updated;
         this.showToast('Product updated and auto-saved to database!', 'success');
       }
     } else {
       // Create new
       const newProduct = {
         id: 'alb_' + Date.now() + '_' + Math.random().toString(36).substr(2, 6),
-        brand, category, sku, name, barcode, supplier_code,
+        brand, category, sku, name, supplier_barcode, customer_barcode, supplier_code,
         image1, image2, alt_sku_1, alt_sku_2, alt_sku_3,
         saudi_sku, supplier_name,
         created_at: new Date().toISOString(),
@@ -1918,17 +2172,37 @@ const AppUI = {
             </div>
           ` : ''}
 
-          <!-- Barcode Area -->
-          ${p.barcode ? `
-            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 flex flex-col items-center justify-center">
-              <span class="text-xs text-slate-500 font-semibold mb-1 uppercase tracking-wider">Scannable Barcode</span>
-              <svg id="detailBarcodeSvg"></svg>
-              <div class="flex items-center gap-2 mt-2">
-                <span class="font-mono text-sm font-bold text-slate-800">${this.escapeHtml(p.barcode)}</span>
-                <button class="copy-icon-btn" onclick="AppUI.copyText('${this.escapeHtml(p.barcode)}', 'Barcode copied!')">📋</button>
-              </div>
-            </div>
-          ` : ''}
+          <!-- Barcodes Area -->
+          ${(() => {
+            const supBc = hasRealValue(p.supplier_barcode) ? String(p.supplier_barcode).trim() : (hasRealValue(p.barcode) ? String(p.barcode).trim() : '');
+            const custBc = hasRealValue(p.customer_barcode) ? String(p.customer_barcode).trim() : '';
+            return `
+              ${supBc ? `
+                <div class="detail-barcode-card">
+                  <span class="text-xs text-slate-500 font-semibold mb-1.5 uppercase tracking-wider">Supplier Barcode</span>
+                  <div class="detail-barcode-svg-wrap">
+                    <svg id="detailSupplierBarcodeSvg"></svg>
+                  </div>
+                  <div class="flex items-center gap-2 mt-2">
+                    <span class="font-mono text-sm font-bold">${this.escapeHtml(supBc)}</span>
+                    <button class="copy-icon-btn" onclick="AppUI.copyText('${this.escapeHtml(supBc)}', 'Supplier Barcode copied!')" title="Copy Supplier Barcode">📋</button>
+                  </div>
+                </div>
+              ` : ''}
+              ${custBc ? `
+                <div class="detail-barcode-card">
+                  <span class="text-xs text-slate-500 font-semibold mb-1.5 uppercase tracking-wider">Customer Barcode</span>
+                  <div class="detail-barcode-svg-wrap">
+                    <svg id="detailCustomerBarcodeSvg"></svg>
+                  </div>
+                  <div class="flex items-center gap-2 mt-2">
+                    <span class="font-mono text-sm font-bold">${this.escapeHtml(custBc)}</span>
+                    <button class="copy-icon-btn" onclick="AppUI.copyText('${this.escapeHtml(custBc)}', 'Customer Barcode copied!')" title="Copy Customer Barcode">📋</button>
+                  </div>
+                </div>
+              ` : ''}
+            `;
+          })()}
         </div>
 
         <!-- Details Info Column -->
@@ -1991,9 +2265,16 @@ const AppUI = {
 
     modal.classList.add('show');
 
-    if (p.barcode) {
+    const supBc = hasRealValue(p.supplier_barcode) ? String(p.supplier_barcode).trim() : (hasRealValue(p.barcode) ? String(p.barcode).trim() : '');
+    const custBc = hasRealValue(p.customer_barcode) ? String(p.customer_barcode).trim() : '';
+    if (supBc || custBc) {
       setTimeout(() => {
-        BarcodeHelper.renderBarcodeToSvg(document.getElementById('detailBarcodeSvg'), p.barcode);
+        if (supBc) {
+          BarcodeHelper.renderBarcodeToSvg(document.getElementById('detailSupplierBarcodeSvg'), supBc, { displayValue: false, height: 42 });
+        }
+        if (custBc) {
+          BarcodeHelper.renderBarcodeToSvg(document.getElementById('detailCustomerBarcodeSvg'), custBc, { displayValue: false, height: 42 });
+        }
       }, 50);
     }
   },
@@ -2449,48 +2730,79 @@ const AppUI = {
   openBarcodePrintModal() {
     const modal = document.getElementById('barcodePrintModal');
     if (!modal) return;
+    this.renderBarcodePrintSheet();
+    modal.classList.add('show');
+  },
 
+  renderBarcodePrintSheet() {
     const itemsToPrint = state.selectedIds.size > 0
       ? state.products.filter(p => state.selectedIds.has(p.id))
       : state.getFilteredProducts();
 
+    const mode = document.getElementById('printBarcodeTypeSelect')?.value || 'both';
     const sheet = document.getElementById('printBarcodeSheet');
-    if (sheet) {
-      sheet.innerHTML = itemsToPrint.filter(p => p.barcode).map(p => `
-        <div class="barcode-sticker">
-          <div class="sticker-brand">${this.escapeHtml(p.brand || '')}</div>
-          <div class="sticker-name">${this.escapeHtml(p.name)}</div>
-          <svg id="print-bc-${p.id}"></svg>
-          <div class="sticker-sku">SKU: ${this.escapeHtml(p.sku)} ${p.saudi_sku ? `| KSA: ${this.escapeHtml(p.saudi_sku)}` : ''}</div>
-        </div>
-      `).join('');
+    if (!sheet) return;
 
-      itemsToPrint.filter(p => p.barcode).forEach(p => {
-        BarcodeHelper.renderBarcodeToSvg(document.getElementById(`print-bc-${p.id}`), p.barcode);
-      });
+    const stickers = [];
+    itemsToPrint.forEach(p => {
+      const supBc = hasRealValue(p.supplier_barcode) ? String(p.supplier_barcode).trim() : (hasRealValue(p.barcode) ? String(p.barcode).trim() : '');
+      const custBc = hasRealValue(p.customer_barcode) ? String(p.customer_barcode).trim() : '';
+
+      if ((mode === 'both' || mode === 'supplier') && supBc) {
+        stickers.push({ product: p, typeLabel: 'Supplier Barcode', code: supBc, domId: `print-bc-sup-${p.id}` });
+      }
+      if ((mode === 'both' || mode === 'customer') && custBc) {
+        stickers.push({ product: p, typeLabel: 'Customer Barcode', code: custBc, domId: `print-bc-cust-${p.id}` });
+      }
+    });
+
+    if (stickers.length === 0) {
+      sheet.innerHTML = '<div class="col-span-full text-center py-8 text-xs text-slate-500">No matching barcodes found for the selected products.</div>';
+      return;
     }
 
-    modal.classList.add('show');
+    sheet.innerHTML = stickers.map(s => `
+      <div class="barcode-sticker">
+        <div class="sticker-brand">${this.escapeHtml(s.product.brand || '')} &middot; ${this.escapeHtml(s.typeLabel)}</div>
+        <div class="sticker-name">${this.escapeHtml(s.product.name)}</div>
+        <svg id="${s.domId}"></svg>
+        <div class="sticker-sku">SKU: ${this.escapeHtml(s.product.sku)} ${s.product.saudi_sku ? `| KSA: ${this.escapeHtml(s.product.saudi_sku)}` : ''}</div>
+      </div>
+    `).join('');
+
+    stickers.forEach(s => {
+      BarcodeHelper.renderBarcodeToSvg(document.getElementById(s.domId), s.code);
+    });
   },
 
   printSingleBarcode(productId) {
     const product = state.products.find(p => p.id === productId);
-    if (!product || !product.barcode) {
+    const supBc = product && (hasRealValue(product.supplier_barcode) ? String(product.supplier_barcode).trim() : (hasRealValue(product.barcode) ? String(product.barcode).trim() : ''));
+    const custBc = product && hasRealValue(product.customer_barcode) ? String(product.customer_barcode).trim() : '';
+
+    if (!product || (!supBc && !custBc)) {
       this.showToast('Product has no barcode to print.', 'warning');
       return;
     }
 
+    const stickers = [];
+    if (supBc) stickers.push({ typeLabel: 'Supplier Barcode', code: supBc, domId: 'print-bc-single-sup' });
+    if (custBc) stickers.push({ typeLabel: 'Customer Barcode', code: custBc, domId: 'print-bc-single-cust' });
+
     const sheet = document.getElementById('printBarcodeSheet');
     if (sheet) {
-      sheet.innerHTML = `
-        <div class="barcode-sticker" style="grid-column: 1 / -1; max-width: 320px; margin: 0 auto;">
-          <div class="sticker-brand">${this.escapeHtml(product.brand || '')}</div>
+      sheet.innerHTML = stickers.map(s => `
+        <div class="barcode-sticker" style="grid-column: 1 / -1; max-width: 320px; margin: 0 auto 12px;">
+          <div class="sticker-brand">${this.escapeHtml(product.brand || '')} &middot; ${this.escapeHtml(s.typeLabel)}</div>
           <div class="sticker-name">${this.escapeHtml(product.name)}</div>
-          <svg id="print-bc-single"></svg>
+          <svg id="${s.domId}"></svg>
           <div class="sticker-sku">SKU: ${this.escapeHtml(product.sku)} ${product.saudi_sku ? `| KSA: ${this.escapeHtml(product.saudi_sku)}` : ''}</div>
         </div>
-      `;
-      BarcodeHelper.renderBarcodeToSvg(document.getElementById('print-bc-single'), product.barcode);
+      `).join('');
+
+      stickers.forEach(s => {
+        BarcodeHelper.renderBarcodeToSvg(document.getElementById(s.domId), s.code);
+      });
     }
 
     window.print();
