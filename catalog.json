@@ -1,6 +1,6 @@
 {
-  "version": 702,
-  "lastUpdated": 1796907699158,
+  "version": 703,
+  "lastUpdated": 1796998950806,
   "totalProducts": 1056,
   "products": [
     {
@@ -15306,7 +15306,7 @@
     {
       "id": "prod_1787659425172_c4lta5_646",
       "created_at": "2026-08-25T12:03:45.172Z",
-      "updated_at": "2026-12-01T12:38:30.603Z",
+      "updated_at": "2026-12-11T14:22:26.166Z",
       "brand": "Homecare",
       "category": "Regular",
       "sku": "ZF25335B971AF8D0D6CD0Z-1",
@@ -15315,7 +15315,7 @@
       "supplier_code": "",
       "image1": "sku_images/ZF25335B971AF8D0D6CD0Z-1.png",
       "image2": "",
-      "alt_sku_1": "",
+      "alt_sku_1": "Z689FCFB7676AC5BDA0B4Z-1",
       "alt_sku_2": "",
       "alt_sku_3": "",
       "saudi_sku": "",
