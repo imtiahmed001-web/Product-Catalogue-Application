@@ -1,7 +1,7 @@
 {
-  "version": 737,
-  "lastUpdated": 1797064660962,
-  "totalProducts": 1053,
+  "version": 738,
+  "lastUpdated": 1797064900651,
+  "totalProducts": 1052,
   "products": [
     {
       "id": "alb_1796896654003_5jq57m",
@@ -836,25 +836,6 @@
       "supplier_name": "",
       "created_at": "2026-11-24T14:46:22.861Z",
       "updated_at": "2026-11-24T14:46:22.861Z",
-      "supplier_barcode": "",
-      "customer_barcode": ""
-    },
-    {
-      "id": "alb_1795531222640_w5wtgh",
-      "brand": "Homecare",
-      "category": "Christmas",
-      "sku": "Z9DA648AB324BBE0E5A11Z-1",
-      "name": "LED Christmas Curtain Lights",
-      "supplier_code": "",
-      "image1": "",
-      "image2": "",
-      "alt_sku_1": "",
-      "alt_sku_2": "",
-      "alt_sku_3": "",
-      "saudi_sku": "",
-      "supplier_name": "",
-      "created_at": "2026-11-24T14:40:22.640Z",
-      "updated_at": "2026-11-24T14:40:22.640Z",
       "supplier_barcode": "",
       "customer_barcode": ""
     },
