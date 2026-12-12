@@ -1,6 +1,6 @@
 {
-  "version": 730,
-  "lastUpdated": 1797064096444,
+  "version": 731,
+  "lastUpdated": 1797064114410,
   "totalProducts": 1054,
   "products": [
     {
@@ -4566,7 +4566,7 @@
     {
       "id": "alb_1788966034758_8rvaqm",
       "brand": "Homecare",
-      "category": "Regular",
+      "category": "Christmas",
       "sku": "n",
       "name": "Plate size 33*18*3cm - Yellow",
       "supplier_code": "KJ972-283HC YELLOW",
@@ -4578,7 +4578,7 @@
       "saudi_sku": "",
       "supplier_name": "DF IMPORT & EXPORT LTD",
       "created_at": "2026-09-09T15:00:34.758Z",
-      "updated_at": "2026-09-09T15:00:34.758Z",
+      "updated_at": "2026-12-12T08:28:29.872Z",
       "supplier_barcode": "6815065302839",
       "customer_barcode": ""
     },
