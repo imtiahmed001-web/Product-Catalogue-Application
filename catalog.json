@@ -1,6 +1,6 @@
 {
-  "version": 765,
-  "lastUpdated": 1797406510618,
+  "version": 766,
+  "lastUpdated": 1797406684684,
   "totalProducts": 1052,
   "products": [
     {
@@ -6048,7 +6048,7 @@
     {
       "id": "prod_1787659425170_aj760b_96",
       "created_at": "2026-08-25T12:03:45.170Z",
-      "updated_at": "2026-12-16T07:35:06.337Z",
+      "updated_at": "2026-12-16T07:35:15.679Z",
       "brand": "Tubeaut",
       "category": "Nail Clipper",
       "sku": "Z71523BE1C0BD56765995Z-1",
@@ -6060,7 +6060,7 @@
       "alt_sku_2": "",
       "alt_sku_3": "",
       "saudi_sku": "",
-      "supplier_name": "",
+      "supplier_name": "Beone Mart Trading LLC",
       "supplier_barcode": "4060460710976",
       "customer_barcode": ""
     },
@@ -6808,7 +6808,7 @@
     {
       "id": "prod_1787659425170_ivhenv_98",
       "created_at": "2026-08-25T12:03:45.170Z",
-      "updated_at": "2026-11-09T08:34:52.472Z",
+      "updated_at": "2026-12-16T07:38:00.368Z",
       "brand": "Tubeaut",
       "category": "Clip",
       "sku": "Z6BB92E1442990E382BFEZ-1",
@@ -6820,8 +6820,8 @@
       "alt_sku_2": "",
       "alt_sku_3": "",
       "saudi_sku": "",
-      "supplier_name": "",
-      "supplier_barcode": "",
+      "supplier_name": "Beone Mart Trading LLC",
+      "supplier_barcode": "406460711140",
       "customer_barcode": ""
     },
     {
