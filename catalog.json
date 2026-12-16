@@ -1,6 +1,6 @@
 {
-  "version": 763,
-  "lastUpdated": 1797406216815,
+  "version": 764,
+  "lastUpdated": 1797406396221,
   "totalProducts": 1052,
   "products": [
     {
@@ -7207,7 +7207,7 @@
     {
       "id": "prod_1787659425170_n1w8y9_111",
       "created_at": "2026-08-25T12:03:45.170Z",
-      "updated_at": "2026-11-03T14:25:13.041Z",
+      "updated_at": "2026-12-16T07:33:11.791Z",
       "brand": "Tubeaut",
       "category": "Regular",
       "sku": "Z91ADD8CFA5B0552B2AAFZ-1",
@@ -7220,7 +7220,7 @@
       "alt_sku_3": "",
       "saudi_sku": "",
       "supplier_name": "",
-      "supplier_barcode": "",
+      "supplier_barcode": "4060460711133",
       "customer_barcode": ""
     },
     {
