@@ -1,6 +1,6 @@
 {
-  "version": 772,
-  "lastUpdated": 1797414826548,
+  "version": 773,
+  "lastUpdated": 1797414871115,
   "totalProducts": 1052,
   "products": [
     {
@@ -13439,7 +13439,7 @@
     {
       "id": "prod_1787659425171_w4azn3_457",
       "created_at": "2026-08-25T12:03:45.171Z",
-      "updated_at": "2026-12-16T09:53:41.938Z",
+      "updated_at": "2026-12-16T09:54:26.777Z",
       "brand": "Homecare",
       "category": "Regular",
       "sku": "Z451CEF917A8EDB807096Z-1",
@@ -13453,7 +13453,7 @@
       "saudi_sku": "",
       "supplier_name": "DF IMPORT & EXPORT LTD",
       "supplier_barcode": "681506530982",
-      "customer_barcode": ""
+      "customer_barcode": "681506530982"
     },
     {
       "id": "prod_1787659425171_w8l0x8_448",
