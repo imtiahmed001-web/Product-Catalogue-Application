@@ -1,6 +1,6 @@
 {
-  "version": 771,
-  "lastUpdated": 1797408350840,
+  "version": 772,
+  "lastUpdated": 1797414826548,
   "totalProducts": 1052,
   "products": [
     {
@@ -13439,12 +13439,12 @@
     {
       "id": "prod_1787659425171_w4azn3_457",
       "created_at": "2026-08-25T12:03:45.171Z",
-      "updated_at": "2026-10-19T08:23:37.634Z",
+      "updated_at": "2026-12-16T09:53:41.938Z",
       "brand": "Homecare",
       "category": "Regular",
       "sku": "Z451CEF917A8EDB807096Z-1",
       "name": "LED Fairy String Lights – 10M 100 LED Firefly Lights (Warm White)",
-      "supplier_code": "KJ972-98H",
+      "supplier_code": "KJ972-98HC",
       "image1": "sku_images/Z451CEF917A8EDB807096Z-1_img1.png",
       "image2": "sku_images/Z451CEF917A8EDB807096Z-1_img2.png",
       "alt_sku_1": "",
@@ -13452,7 +13452,7 @@
       "alt_sku_3": "",
       "saudi_sku": "",
       "supplier_name": "DF IMPORT & EXPORT LTD",
-      "supplier_barcode": "",
+      "supplier_barcode": "681506530982",
       "customer_barcode": ""
     },
     {
