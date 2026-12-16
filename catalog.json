@@ -1,6 +1,6 @@
 {
-  "version": 770,
-  "lastUpdated": 1797407603278,
+  "version": 771,
+  "lastUpdated": 1797408350840,
   "totalProducts": 1052,
   "products": [
     {
@@ -11216,7 +11216,7 @@
     {
       "id": "prod_1787659425171_hmchby_392",
       "created_at": "2026-08-25T12:03:45.171Z",
-      "updated_at": "2026-09-08T12:31:35.211Z",
+      "updated_at": "2026-12-16T08:05:46.542Z",
       "brand": "Homecare",
       "category": "Storage Container",
       "sku": "N70195224V-1",
@@ -11230,7 +11230,7 @@
       "saudi_sku": "",
       "supplier_name": "Beone Mart Trading LLC",
       "supplier_barcode": "",
-      "customer_barcode": ""
+      "customer_barcode": "4060460702650"
     },
     {
       "id": "prod_1787659425171_hph1k6_262",
