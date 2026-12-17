@@ -1,6 +1,6 @@
 {
-  "version": 806,
-  "lastUpdated": 1797490348739,
+  "version": 807,
+  "lastUpdated": 1797490360238,
   "totalProducts": 1053,
   "products": [
     {
@@ -3970,9 +3970,9 @@
       "saudi_sku": "",
       "supplier_name": "DF IMPORT & EXPORT LTD",
       "created_at": "2026-09-05T11:11:48.897Z",
-      "updated_at": "2026-12-17T06:27:49.771Z",
+      "updated_at": "2026-12-17T06:52:35.988Z",
       "supplier_barcode": "6815065302764",
-      "customer_barcode": ""
+      "customer_barcode": "6815065302764"
     },
     {
       "id": "alb_1788606776640_y2miqy",
