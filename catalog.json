@@ -1,6 +1,6 @@
 {
-  "version": 812,
-  "lastUpdated": 1797490514113,
+  "version": 813,
+  "lastUpdated": 1797492843693,
   "totalProducts": 1053,
   "products": [
     {
@@ -9943,7 +9943,7 @@
     {
       "id": "prod_1787659425171_8or48u_255",
       "created_at": "2026-08-25T12:03:45.171Z",
-      "updated_at": "2026-08-25T12:03:45.171Z",
+      "updated_at": "2026-12-17T07:33:59.381Z",
       "brand": "Homecare",
       "category": "5-Way",
       "sku": "ZE879285139BB2BB8C3B0Z-1",
@@ -9951,11 +9951,11 @@
       "supplier_code": "",
       "image1": "sku_images/ZE879285139BB2BB8C3B0Z-1.png",
       "image2": "",
-      "alt_sku_1": "",
+      "alt_sku_1": "N70148308V-1",
       "alt_sku_2": "",
       "alt_sku_3": "",
       "saudi_sku": "",
-      "supplier_name": "HC6105B\r\n(QC6105B)",
+      "supplier_name": "HC6105B(QC6105B)",
       "supplier_barcode": "",
       "customer_barcode": ""
     },
