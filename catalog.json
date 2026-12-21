@@ -1,6 +1,6 @@
 {
-  "version": 821,
-  "lastUpdated": 1797853913534,
+  "version": 822,
+  "lastUpdated": 1797855807246,
   "totalProducts": 1056,
   "products": [
     {
@@ -7701,12 +7701,12 @@
     {
       "id": "prod_1787659425170_rdbzqg_67",
       "created_at": "2026-08-25T12:03:45.170Z",
-      "updated_at": "2026-09-12T13:04:38.653Z",
+      "updated_at": "2026-12-21T12:23:22.214Z",
       "brand": "Redblossom",
       "category": "Regular",
       "sku": "Z8DA3E96FD383045F810BZ-1",
       "name": "Mixed Color Elastic Hair Tie Set",
-      "supplier_code": "KJ972-91",
+      "supplier_code": "KJ972-91RB",
       "image1": "sku_images/Z8DA3E96FD383045F810BZ-1.png",
       "image2": "",
       "alt_sku_1": "",
