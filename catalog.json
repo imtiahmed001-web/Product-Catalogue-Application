@@ -1,6 +1,6 @@
 {
-  "version": 826,
-  "lastUpdated": 1797939661241,
+  "version": 827,
+  "lastUpdated": 1797939829312,
   "totalProducts": 1056,
   "products": [
     {
@@ -15491,7 +15491,7 @@
     {
       "id": "prod_1787659425172_83eh55_642",
       "created_at": "2026-08-25T12:03:45.172Z",
-      "updated_at": "2026-12-01T12:35:24.213Z",
+      "updated_at": "2026-12-22T11:43:44.987Z",
       "brand": "Homecare",
       "category": "Regular",
       "sku": "ZA31FB44A6FA176173E9BZ-1",
@@ -15499,13 +15499,13 @@
       "supplier_code": "",
       "image1": "sku_images/ZA31FB44A6FA176173E9BZ-1.png",
       "image2": "",
-      "alt_sku_1": "",
+      "alt_sku_1": "ZFF6DEC9A468A87F9EC63Z-1",
       "alt_sku_2": "",
       "alt_sku_3": "",
       "saudi_sku": "",
       "supplier_name": "Beone Mart Trading LLC",
       "supplier_barcode": "",
-      "customer_barcode": ""
+      "customer_barcode": "4060460714783"
     },
     {
       "id": "prod_1787659425172_845nvg_579",
