@@ -1,6 +1,6 @@
 {
-  "version": 828,
-  "lastUpdated": 1797947033643,
+  "version": 829,
+  "lastUpdated": 1798032656510,
   "totalProducts": 1057,
   "products": [
     {
@@ -83,7 +83,7 @@
       "id": "alb_1797416210004_h08avf",
       "brand": "Homecare",
       "category": "Storage Container",
-      "sku": "n",
+      "sku": "Z491A63F993F192355323Z-1",
       "name": "Plastic storage basket 4pcs/set",
       "supplier_barcode": "6815065303397",
       "customer_barcode": "",
@@ -96,7 +96,7 @@
       "saudi_sku": "",
       "supplier_name": "DF IMPORT & EXPORT LTD",
       "created_at": "2026-12-16T10:16:50.004Z",
-      "updated_at": "2026-12-16T10:16:50.004Z"
+      "updated_at": "2026-12-23T13:30:51.863Z"
     },
     {
       "id": "alb_1797161134002_3oyr18",
