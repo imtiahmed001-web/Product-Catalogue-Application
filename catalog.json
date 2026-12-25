@@ -1,8 +1,27 @@
 {
-  "version": 840,
-  "lastUpdated": 1798195202925,
-  "totalProducts": 1067,
+  "version": 841,
+  "lastUpdated": 1798195347295,
+  "totalProducts": 1068,
   "products": [
+    {
+      "id": "alb_1798195342940_0488s5",
+      "brand": "Tubeaut",
+      "category": "Regular",
+      "sku": "Z58D209AE6656B7C8FA58Z-1",
+      "name": "Pre Glued Cluster Lashes, Easy Apply Natural Wispy Lash Clusters",
+      "supplier_barcode": "",
+      "customer_barcode": "",
+      "supplier_code": "",
+      "image1": "",
+      "image2": "",
+      "alt_sku_1": "",
+      "alt_sku_2": "",
+      "alt_sku_3": "",
+      "saudi_sku": "",
+      "supplier_name": "",
+      "created_at": "2026-12-25T10:42:22.941Z",
+      "updated_at": "2026-12-25T10:42:22.941Z"
+    },
     {
       "id": "alb_1798195198333_3yk36k",
       "brand": "Tubeaut",
