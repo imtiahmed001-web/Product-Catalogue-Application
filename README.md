@@ -66,6 +66,14 @@ The application supports all 13 required fields:
 
 ---
 
+### 7. Gemini Plus Workflow Bridge (No API Key Required)
+Use your existing **Google AI Plus (Gemini Plus)** subscription directly with this catalog — no API keys or extra billing needed:
+- **Quick Launch**: Export a compact, token-efficient **CSV** or **JSON** pack (strips heavy Base64 image blobs so a 21 MB catalog shrinks dramatically), pick a ready-made prompt template, and click **Copy Prompt & Open Gemini Plus** (or copy prompt + inline rows for smaller lists).
+- **Reusable Gem Setup**: Ready-to-copy Gem name, custom instructions pre-loaded with all catalog attributes, and a compact Knowledge `.json` download.
+- **Local Health Report**: Instant in-browser completeness audit (missing barcodes, Saudi SKUs, supplier codes, photos, suppliers, and duplicate SKUs/barcodes) with a one-click copy summary for Gemini Plus.
+
+---
+
 ## 🚀 How to Run the Application
 
 ### Option 1: Double-Click the Launcher

@@ -59,6 +59,11 @@
           <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
           <span class="btn-text-full">☁️ Cloud Sync</span>
         </button>
+
+        <button id="btnGeminiOpenModal" class="btn btn-secondary btn-sm gemini-plus-btn" onclick="GeminiPlusBridge.openModal()" title="Use this catalog with your Gemini Plus subscription (no API key needed)">
+          <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" class="gemini-sparkle-icon" aria-hidden="true"><path d="M12 2c.4 5.2 4.8 9.6 10 10-5.2.4-9.6 4.8-10 10-.4-5.2-4.8-9.6-10-10 5.2-.4 9.6-4.8 10-10Z"/></svg>
+          <span class="btn-text-full">Gemini Plus</span>
+        </button>
         <div id="autoSaveIndicator" class="autosave-badge" title="IndexedDB real-time automatic saving">
           <span class="autosave-dot"></span>
           <span id="autoSaveText">All changes auto-saved</span>
@@ -1052,6 +1057,144 @@
     </div>
   </div>
 
+  <!-- Gemini Plus Workflow Hub Modal (Zero API Key) -->
+  <div id="geminiPlusModal" class="modal-backdrop">
+    <div class="modal-card modal-lg">
+      <div class="modal-header">
+        <div class="gemini-modal-heading">
+          <div class="gemini-modal-icon" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c.4 5.2 4.8 9.6 10 10-5.2.4-9.6 4.8-10 10-.4-5.2-4.8-9.6-10-10 5.2-.4 9.6-4.8 10-10Z"/></svg>
+          </div>
+          <div>
+            <h2 class="gemini-modal-title">Use with Gemini Plus</h2>
+            <p class="gemini-modal-subtitle">Export a clean, compact catalog pack, copy ready-made prompts, or set up a reusable Gem — no API key needed.</p>
+          </div>
+        </div>
+        <button class="btn-icon" data-close-modal aria-label="Close">&times;</button>
+      </div>
+
+      <div class="modal-body gemini-modal-body">
+        <div class="gemini-tabs" role="tablist">
+          <button type="button" class="gemini-tab-btn active" data-gemini-tab="launch" onclick="GeminiPlusBridge.switchTab('launch')">🚀 Quick Launch</button>
+          <button type="button" class="gemini-tab-btn" data-gemini-tab="gem" onclick="GeminiPlusBridge.switchTab('gem')">💎 Set Up Gem</button>
+          <button type="button" class="gemini-tab-btn" data-gemini-tab="health" onclick="GeminiPlusBridge.switchTab('health')">🩺 Health Report</button>
+        </div>
+
+        <!-- Tab 1: Quick Launch -->
+        <div class="gemini-tab-panel active" data-gemini-panel="launch">
+          <div class="gemini-section">
+            <div class="gemini-section-header">
+              <span class="gemini-section-label">1. Choose Catalog Scope</span>
+              <span id="geminiPackSize" class="gemini-pack-pill">0 products</span>
+            </div>
+            <div class="gemini-scope-grid">
+              <label class="gemini-scope-card active">
+                <input type="radio" id="geminiScopeAll" name="geminiScope" value="all" checked />
+                <span class="gemini-scope-title">All Products</span>
+                <span class="gemini-scope-count" id="geminiScopeAllCount">0 items</span>
+              </label>
+              <label class="gemini-scope-card">
+                <input type="radio" id="geminiScopeFiltered" name="geminiScope" value="filtered" />
+                <span class="gemini-scope-title">Current Filter</span>
+                <span class="gemini-scope-count" id="geminiScopeFilteredCount">0 items</span>
+              </label>
+              <label class="gemini-scope-card">
+                <input type="radio" id="geminiScopeSelected" name="geminiScope" value="selected" />
+                <span class="gemini-scope-title">Selected Items</span>
+                <span class="gemini-scope-count" id="geminiScopeSelectedCount">0 items</span>
+              </label>
+            </div>
+            <label class="gemini-checkbox-row">
+              <input type="checkbox" id="chkGeminiIncludeUrls" checked />
+              <span>Keep external image URLs (always strips large Base64 photos so uploads stay fast &amp; tiny)</span>
+            </label>
+          </div>
+
+          <div class="gemini-section">
+            <div class="gemini-section-header">
+              <span class="gemini-section-label">2. Pick a Prompt Template</span>
+            </div>
+            <div id="geminiTaskGrid" class="gemini-task-grid"></div>
+          </div>
+
+          <div class="gemini-section">
+            <div class="gemini-section-header">
+              <span class="gemini-section-label">3. Prompt Ready for Gemini Plus (editable)</span>
+            </div>
+            <textarea id="geminiPromptTextarea" class="gemini-textarea" rows="6"></textarea>
+          </div>
+
+          <div class="gemini-actions-grid">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="GeminiPlusBridge.downloadCompactCsv()">📥 Download Clean CSV</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="GeminiPlusBridge.downloadCompactJson(false)">📥 Download Clean JSON</button>
+            <button type="button" id="btnGeminiCopyInline" class="btn btn-secondary btn-sm" onclick="GeminiPlusBridge.copyPromptWithInlineData()">📋 Copy Prompt + Data</button>
+            <button type="button" class="btn btn-primary btn-sm gemini-launch-btn" onclick="GeminiPlusBridge.copyPromptAndOpenGemini()">📋 Copy Prompt &amp; Open Gemini Plus ↗</button>
+          </div>
+
+          <div class="gemini-tip-box">
+            <strong>Tip:</strong> Download the clean CSV or JSON, click <strong>Copy Prompt &amp; Open Gemini Plus</strong>, then paste the prompt and attach the downloaded file inside your Gemini Plus chat. When Gemini returns a cleaned CSV, re-import it anytime with <strong>Import Data</strong>.
+          </div>
+        </div>
+
+        <!-- Tab 2: Reusable Gem Setup -->
+        <div class="gemini-tab-panel" data-gemini-panel="gem">
+          <div class="gemini-gem-steps">
+            <div class="gemini-step-card">
+              <div class="gemini-step-num">1</div>
+              <div class="gemini-step-body">
+                <h4>Download your Knowledge File</h4>
+                <p>Save a compact JSON snapshot of your entire catalog (no heavy Base64 blobs). Upload it under <strong>Knowledge</strong> when creating your Gem so Gemini Plus already knows every product.</p>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="GeminiPlusBridge.downloadCompactJson(true)">📥 Download Gem Knowledge (.json)</button>
+              </div>
+            </div>
+
+            <div class="gemini-step-card">
+              <div class="gemini-step-num">2</div>
+              <div class="gemini-step-body">
+                <h4>Create a New Gem in Gemini Plus</h4>
+                <p>Open Gemini, go to <strong>Explore Gems → New Gem</strong>, and paste this name:</p>
+                <div class="gemini-copy-row">
+                  <code id="geminiGemNameText" class="gemini-inline-code">Al_Barkat Catalog Assistant</code>
+                  <button type="button" class="btn btn-secondary btn-sm" onclick="GeminiPlusBridge.copyGemName()">📋 Copy Name</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="gemini-step-card">
+              <div class="gemini-step-num">3</div>
+              <div class="gemini-step-body">
+                <h4>Paste These Custom Instructions</h4>
+                <p>Pre-trained with all 14 catalog attributes, audit rules, and re-importable CSV formatting.</p>
+                <textarea id="geminiGemInstructions" class="gemini-textarea gemini-mono" rows="9" readonly></textarea>
+                <div class="gemini-inline-actions">
+                  <button type="button" class="btn btn-secondary btn-sm" onclick="GeminiPlusBridge.copyGemInstructions()">📋 Copy Gem Instructions</button>
+                  <button type="button" class="btn btn-primary btn-sm gemini-launch-btn" onclick="GeminiPlusBridge.openGeminiApp()">Open Gemini Plus ↗</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="gemini-tip-box">
+            <strong>Refresh anytime:</strong> Whenever you add many new products, download a fresh Knowledge <code>.json</code> and replace the file in your Gem settings.
+          </div>
+        </div>
+
+        <!-- Tab 3: Local Catalog Health Report -->
+        <div class="gemini-tab-panel" data-gemini-panel="health">
+          <div class="gemini-health-toolbar">
+            <p class="gemini-muted-note">Computed instantly in your browser — nothing is uploaded until you choose to paste or attach it in Gemini Plus.</p>
+            <button type="button" class="btn btn-primary btn-sm gemini-launch-btn" onclick="GeminiPlusBridge.copyHealthReport()">📋 Copy Health Report for Gemini</button>
+          </div>
+          <div id="geminiHealthContent"></div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-close-modal>Close</button>
+      </div>
+    </div>
+  </div>
+
   <div id="toastContainer" class="toast-container"></div>
 
   <!-- Application Modules -->
@@ -1059,5 +1202,6 @@
   <script src="initial-catalog.js"></script>
   <script src="import-export.js?v=2.2"></script>
   <script src="app.js?v=2.2"></script>
+  <script src="gemini-plus.js?v=1.0"></script>
 </body>
 </html>
